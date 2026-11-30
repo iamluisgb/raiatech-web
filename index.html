@@ -88,9 +88,12 @@ h2{font-family:var(--display);font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1
 .paquetes b{color:var(--on-bg);font-weight:600}
 .paquetes span{font:500 .74rem var(--mono);color:var(--acento);align-self:center}
 .paquetes small{grid-column:1/-1;font-size:.84rem;color:var(--on-surface);line-height:1.45}
-.grid2.sub{gap:12px 24px;margin:4px 0}
-.grid2.sub b{color:var(--on-bg);font-weight:600}
-.grid2.sub ul{margin:6px 0 0}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:stretch}
+.dos>div{display:flex;flex-direction:column;gap:10px;min-width:0}
+.dos .pie{margin-top:4px}
+.sub{display:grid;gap:18px;margin:4px 0}
+.sub b{color:var(--on-bg);font-weight:600}
+.sub ul{margin:6px 0 0}
 .caso{margin:0 0 6px;font:500 .72rem var(--mono);letter-spacing:.04em;color:var(--acento);text-transform:uppercase}
 .yo{display:grid;grid-template-columns:200px minmax(0,1fr);gap:36px;align-items:start}
 .yo img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px;background:var(--surface-2)}
@@ -107,7 +110,7 @@ h2{font-family:var(--display);font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1
 @media (max-width:480px){.f-cols{grid-template-columns:1fr;min-height:0}.f-col{min-height:230px}.f-col+.f-col{border-left:0;border-top:1px solid var(--line)}}
 @media (prefers-reduced-motion:reduce){.f-col li,.f-fin{transition:none}}
 @media (max-width:980px){.ops{grid-template-columns:1fr 1fr}}
-@media (max-width:860px){.grid3,.grid4,.grid2,.ops{grid-template-columns:1fr}.hero{padding:56px 0 48px}section{padding:64px 0}.cabeza{grid-template-columns:1fr;gap:28px}.cabeza .dibujo{justify-self:start;max-width:340px}.pasos.grid4{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.dos{grid-template-columns:1fr}.grid3,.grid4,.grid2,.ops{grid-template-columns:1fr}.hero{padding:56px 0 48px}section{padding:64px 0}.cabeza{grid-template-columns:1fr;gap:28px}.cabeza .dibujo{justify-self:start;max-width:340px}.pasos.grid4{grid-template-columns:1fr 1fr}}
 @media (max-width:480px){.pasos.grid4{grid-template-columns:1fr}}
 </style>
 </head>
@@ -157,10 +160,11 @@ h2{font-family:var(--display);font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1
 </svg>
     </div>
     <div class="grid2">
-      <div class="card" id="auditoria">
+      <div class="card ancha" id="auditoria"><div class="dos"><div>
         <h3>Auditoría técnica</h3>
         <p>Reviso tu software con mediciones y evidencia, y te digo qué arreglar primero. Cuatro paquetes, según lo que tengas:</p>
         <ul class="paquetes"><li><b>Tu web o tu app</b><span>3-5 días</span><small>Rendimiento, móvil y accesibilidad, SEO, seguridad básica y experiencia de uso.</small></li><li><b>Tu app hecha con IA</b><span>3-5 días</span><small>Para apps hechas con Lovable, Cursor, Bolt o Replit que ya tienen usuarios: si un usuario puede ver los datos de otro, claves en el código, pagos, pruebas y coste por usuario.</small></li><li><b>Fiabilidad de tu servicio</b><span>1 semana</span><small>Monitorización y alertas, despliegues y vuelta atrás, copias de seguridad, puntos únicos de fallo y coste de la nube.</small></li><li><b>Tu sistema con IA</b><span>1 semana</span><small>Cómo se mide la calidad de las respuestas, qué pasa cuando inventa o falla el proveedor y coste por tarea. Y lo que pide la ley: avisar de que se habla con una IA, dónde viven los datos y si el proveedor entrena con ellos.</small></li></ul>
+        </div><div>
         <div class="score" aria-label="Ejemplo: notas reales de la auditoría de luisgonzalezbernal.com">
           <div>Rendimiento<i style="--p:100%"></i><b>4/4</b></div>
           <div>Móvil y accesibilidad<i style="--p:100%"></i><b>4/4</b></div>
@@ -171,23 +175,25 @@ h2{font-family:var(--display);font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1
         </div>
         <ul><li>Informe con nota por área y cada fallo con su evidencia</li><li>Lista de arreglos ordenada, para tu equipo o para mí</li><li>Una hora para repasarlo con tu equipo</li></ul>
         <p class="pie">Precio cerrado, antes de empezar. <a href="auditoria-ejemplo.html">Ver un ejemplo</a></p>
-      </div>
-      <div class="card">
+      </div></div></div>
+      <div class="card ancha"><div class="dos"><div>
         <h3>Ingeniero en tu equipo</h3>
         <p class="tec">Forward deployed engineer</p>
         <p>Entro en tus repositorios y tus sistemas, construyo contigo y no me voy hasta que funciona en producción.</p>
-        <ul><li>De prototipo a producción, con pruebas, monitorización y alertas</li><li>Agentes y automatizaciones sobre tus datos y tus herramientas</li><li>Tu equipo aprende a mantenerlo: también soy profesor</li></ul>
         <p class="pie">Por jornadas: contratas los días que necesitas, sin mínimo.</p>
-      </div>
-      <div class="card ancha" id="formacion">
+        </div><div>
+        <ul><li>De prototipo a producción, con pruebas, monitorización y alertas</li><li>Agentes y automatizaciones sobre tus datos y tus herramientas</li><li>Tu equipo aprende a mantenerlo: también soy profesor</li></ul>
+      </div></div></div>
+      <div class="card ancha" id="formacion"><div class="dos"><div>
         <h3>Formación para tu equipo</h3>
         <p>Cursos y talleres en tu empresa o en remoto, con temario adaptado y práctica sobre vuestros propios casos. Doy formación desde 2023 en escuelas de programación e instituciones.</p>
-        <div class="grid2 sub">
+        <p class="pie">Temario y precio cerrados por escrito.</p>
+        </div><div>
+        <div class="sub">
           <div><b>Para equipos no técnicos</b><ul><li>Qué se puede pegar en ChatGPT y qué no</li><li>Cómo trabajar con IA en las tareas de cada día</li><li>Lo que pide la ley europea de IA: formar a quien la usa</li></ul></div>
           <div><b>Para equipos técnicos</b><ul><li>Llevar IA a producción: evaluación, monitorización y costes</li><li>SRE y observabilidad</li><li>Agentes sobre tus datos y tus herramientas</li></ul></div>
         </div>
-        <p class="pie">Temario y precio cerrados por escrito.</p>
-      </div>
+      </div></div></div>
     </div>
   </div></section>
 

@@ -92,35 +92,36 @@
 
   <main>
     <p class="cliente">Food &amp; Farm Analytics · fnfanalytics.com</p>
-    <h1>De 9,5 a 17 sobre 20. La primera versión metía toda la web en un solo archivo de 319 KB; hoy pesa 221 KB repartidos en 265 páginas.</h1>
+    <h1>De 9,5 a 20 sobre 20. La primera versión metía toda la web en un solo archivo de 319 KB; hoy pesa 213 KB, va detrás de Cloudflare y lleva las seis cabeceras de seguridad.</h1>
     <p class="sub">Auditoría técnica de la web de Food &amp; Farm Analytics, uno de mis productos: la primera versión, publicada el 11 de julio de 2026, frente a la de hoy. Es el paquete «Tu web o tu app».</p>
 
     <div class="dato">
-      <span class="n">9,5 → 17</span>
+      <span class="n">9,5 → 20</span>
       <p>puntos sobre 20: la primera versión y la de hoy, medidas con el mismo método</p>
     </div>
 
-    <p class="veredicto">La primera versión era una sola página con las fuentes y las imágenes metidas dentro del HTML: nada se guardaba en caché y en un móvil con 4G lenta tardaba 4,7 segundos en pintarse. Tampoco tenía por dónde entrar Google, y el formulario mandaba los correos a un servicio de terceros sin política de privacidad. Todo eso está arreglado. Lo que queda depende del alojamiento: GitHub Pages no deja poner cabeceras de seguridad ni comprimir con brotli, y eso se resuelve con un CDN delante.</p>
+    <p class="veredicto">La primera versión era una sola página con las fuentes y las imágenes metidas dentro del HTML: nada se guardaba en caché y en un móvil con 4G lenta tardaba 4,7 segundos en pintarse. Tampoco tenía por dónde entrar Google, y el formulario mandaba los correos a un servicio de terceros sin política de privacidad. Esta mañana, con todo eso ya arreglado, la nota era 17: faltaba lo que GitHub Pages no deja hacer, las cabeceras de seguridad, la compresión brotli y una caché larga. Lo arreglé el mismo día poniendo Cloudflare delante, y volví a medir.</p>
 
     <h2>Antes y después</h2>
     <table class="ad"><thead><tr><th></th><th>Primera versión</th><th>Hoy</th></tr></thead><tbody>
-      <tr><td>Nota</td><td class="antes">9,5/20</td><td class="despues">17/20</td></tr>
+      <tr><td>Nota</td><td class="antes">9,5/20</td><td class="despues">20/20</td></tr>
       <tr><td>Rendimiento en móvil (Lighthouse)</td><td class="antes">72</td><td class="despues">99</td></tr>
       <tr><td>Hasta pintarse, móvil con 4G lenta</td><td class="antes">4,7 s</td><td class="despues">1,4 s</td></tr>
-      <tr><td>Bloqueo del navegador</td><td class="antes">799 ms</td><td class="despues">66 ms</td></tr>
-      <tr><td>Peso de la portada</td><td class="antes">319 KB</td><td class="despues">221 KB</td></tr>
+      <tr><td>Bloqueo del navegador</td><td class="antes">799 ms</td><td class="despues">80 ms</td></tr>
+      <tr><td>Peso de la portada</td><td class="antes">319 KB</td><td class="despues">213 KB</td></tr>
       <tr><td>Páginas publicadas</td><td class="antes">1</td><td class="despues">265</td></tr>
-      <tr><td>Cabeceras de seguridad</td><td class="antes">0 de 6</td><td class="despues">0 de 6</td></tr>
+      <tr><td>Cabeceras de seguridad</td><td class="antes">0 de 6</td><td class="despues">6 de 6</td></tr>
+      <tr><td>Caché de fuentes e imágenes</td><td class="antes">ninguna (van en el HTML)</td><td class="despues">1 año</td></tr>
     </tbody></table>
-    <p class="ad-nota">Las dos versiones se midieron el 30 de noviembre de 2026 con Lighthouse 12 (móvil con 4G lenta y CPU ×4 simuladas), sobre el mismo servidor local que imita GitHub Pages. Las cabeceras, sobre la web publicada.</p>
+    <p class="ad-nota">Las dos versiones se midieron el 30 de noviembre de 2026 con Lighthouse 12 (móvil con 4G lenta y CPU ×4 simuladas), sobre el mismo servidor local que imita GitHub Pages; la de hoy, en tres pasadas con el mismo resultado. Cabeceras, caché y compresión, sobre la web publicada. En la web publicada, con la red real de por medio, el móvil da entre 94 y 99 y el escritorio 99.</p>
 
     <h2>Nota por área</h2>
     <table class="scorecard"><tbody>
-      <tr><td>Rendimiento</td><td class="n"><s>2/4</s> 4/4</td><td class="c">Lighthouse móvil 72 → 99; LCP 2,6 → 1,9 s; fuentes e imágenes fuera del HTML</td></tr>
-      <tr><td>Móvil y accesibilidad</td><td class="n"><s>3/4</s> 3,5/4</td><td class="c">Accesibilidad 96 → 100; quedan dos imágenes más grandes de lo que se muestran</td></tr>
+      <tr><td>Rendimiento</td><td class="n"><s>2/4</s> 4/4</td><td class="c">Lighthouse móvil 72 → 99; LCP 2,6 → 1,9 s; fuentes e imágenes fuera del HTML y HTML en caché en Cloudflare</td></tr>
+      <tr><td>Móvil y accesibilidad</td><td class="n"><s>3/4</s> 4/4</td><td class="c">Accesibilidad 96 → 100; cada imagen, al tamaño al que se muestra</td></tr>
       <tr><td>SEO y estructura</td><td class="n"><s>1,5/4</s> 4/4</td><td class="c">SEO 92 → 100; robots.txt, sitemap de 199 URL, og:image y datos estructurados</td></tr>
-      <tr><td>Seguridad</td><td class="n"><s>1/4</s> 2/4</td><td class="c">Formulario en un Worker propio y privacidad enlazada; sin cabeceras ni security.txt</td></tr>
-      <tr><td>Higiene y UX</td><td class="n"><s>2/4</s> 3,5/4</td><td class="c">Sin errores de consola y con favicon; caché de 10 minutos y CSS sin minificar</td></tr>
+      <tr><td>Seguridad</td><td class="n"><s>1/4</s> 4/4</td><td class="c">Seis de seis cabeceras, security.txt, TLS 1.2 como mínimo y formulario en un Worker propio</td></tr>
+      <tr><td>Higiene y UX</td><td class="n"><s>2/4</s> 4/4</td><td class="c">Sin errores de consola; brotli, CSS minificado y un año de caché para los estáticos</td></tr>
     </tbody></table>
 
     <h2>Cómo se ve</h2>
@@ -132,24 +133,29 @@
     <h2>Lo que encontré</h2>
     <ul class="lista">
         <li>
-          <div class="h-cab"><span class="estado malo">Falla</span><b>Ninguna cabecera de seguridad</b></div>
-          <p class="h-neg">El navegador no recibe ninguna instrucción de seguridad: otra web podría cargar esta dentro de un marco. Sin área de clientes el riesgo es bajo, pero es lo primero que arreglaría. Tampoco hay una dirección publicada para avisar de fallos.</p><p class="h-tec">Faltan Strict-Transport-Security, Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy y Permissions-Policy. GitHub Pages no deja ponerlas. /.well-known/security.txt da 404.</p>
-          <p class="h-esf">1–2 horas con acceso al DNS: Cloudflare delante y una regla de cabeceras</p>
-          <details class="h-ev"><summary>Ver la prueba</summary><pre>$ curl -sI https://fnfanalytics.com/
+          <div class="h-cab"><span class="estado bien">Arreglado</span><b>Ninguna cabecera de seguridad</b></div>
+          <p class="h-neg">El navegador no recibía ninguna instrucción de seguridad: otra web podía cargar esta dentro de un marco y no había dónde avisar de un fallo. Ahora recibe las seis y solo ejecuta código de la propia web y de los servicios que usa.</p><p class="h-tec">GitHub Pages no deja ponerlas, así que la web va ahora detrás de Cloudflare y un Worker añade HSTS, Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy y Permissions-Policy. La CSP se probó en las 264 páginas sin ninguna infracción. /.well-known/security.txt publicado y TLS 1.2 como mínimo.</p>
+          <details class="h-ev"><summary>Ver la prueba</summary><pre>Esta mañana:
+$ curl -sI https://fnfanalytics.com/
 server: GitHub.com
-(ninguna de las seis cabeceras de seguridad)
-$ curl -s -o /dev/null -w "%{http_code}" https://fnfanalytics.com/.well-known/security.txt
-404</pre></details>
+(ninguna de las seis cabeceras; security.txt → 404)
+Tras los arreglos:
+server: cloudflare
+strict-transport-security: max-age=31536000
+content-security-policy: default-src 'self'; …
+x-frame-options: SAMEORIGIN
+x-content-type-options: nosniff
+referrer-policy: strict-origin-when-cross-origin
+permissions-policy: camera=(), microphone=(), geolocation=(self), …
+security.txt → 200</pre></details>
         </li>
         <li>
-          <div class="h-cab"><span class="estado mejorable">Mejorable</span><b>Caché de 10 minutos y sin brotli</b></div>
-          <p class="h-neg">Quien vuelve a la web se descarga otra vez lo que ya tenía, y el HTML viaja más pesado de lo necesario.</p><p class="h-tec">GitHub Pages sirve todo con max-age=600. Pidiendo brotli, la portada llega sin comprimir (50 KB); con gzip son 16 KB.</p>
-          <p class="h-esf">Incluido en el punto anterior: lo da el mismo CDN</p>
+          <div class="h-cab"><span class="estado bien">Arreglado</span><b>Caché de 10 minutos y sin brotli</b></div>
+          <p class="h-neg">Quien volvía a la web se descargaba otra vez lo que ya tenía. Ahora las fuentes y las imágenes se guardan un año y todo viaja comprimido.</p><p class="h-tec">GitHub Pages servía todo con max-age=600 y sin brotli. Ahora: un año para fuentes, imágenes y archivos versionados con ?v=, brotli, el CSS minificado al vuelo (51 → 42 KB) y el HTML en la caché de Cloudflare cinco minutos.</p>
         </li>
         <li>
-          <div class="h-cab"><span class="estado mejorable">Mejorable</span><b>Dos imágenes más grandes de lo que se muestran</b></div>
-          <p class="h-neg">Poca cosa, pero el móvil se descarga más píxeles de los que pinta.</p><p class="h-tec">logo-mark.png y luis.webp no declaran srcset (Lighthouse: «Properly size images»).</p>
-          <p class="h-esf">30 minutos</p>
+          <div class="h-cab"><span class="estado bien">Arreglado</span><b>Dos imágenes más grandes de lo que se muestran</b></div>
+          <p class="h-neg">El móvil se descargaba más píxeles de los que pintaba.</p><p class="h-tec">El logo (126×220 mostrado a 19×34) y el retrato (192×192 mostrado a 56 y a 28) tienen ahora su versión a tamaño, y el retrato de las preguntas carga cuando se acerca.</p>
         </li>
         <li>
           <div class="h-cab"><span class="estado bien">Arreglado</span><b>Toda la web iba dentro de un solo archivo de 319 KB</b></div>
@@ -176,16 +182,16 @@ hoy              rend 99  FCP 1,4 s  LCP 1,9 s  SI 1,4 s  TBT  66 ms  221 KB  14
         </li>
         <li>
           <div class="h-cab"><span class="estado bien">Bien</span><b>Rápida y estable</b></div>
-          <p class="h-neg">Se ve entera en medio segundo en escritorio y nada se mueve mientras carga.</p><p class="h-tec">Lighthouse escritorio 100 en las cuatro categorías: LCP 0,4 s, CLS 0, TBT 0 ms.</p>
+          <p class="h-neg">Se ve entera en medio segundo en escritorio y nada se mueve mientras carga.</p><p class="h-tec">Lighthouse escritorio en la web publicada: 99, 100, 100 y 100; LCP 0,8 s, CLS 0, TBT 0 ms.</p>
         </li>
     </ul>
 
     <div class="hacemos">
-      <h3>Qué haría yo</h3>
+      <h3>Lo siguiente, si se quiere apurar</h3>
       <ol>
-        <li><b>Poner Cloudflare delante</b> de GitHub Pages: las seis cabeceras, brotli y una caché larga para los estáticos, sin tocar el código. <span class="esf">1–2 h</span></li>
-        <li><b>Publicar security.txt</b> con la dirección para avisar de fallos. <span class="esf">15 min</span></li>
-        <li><b>Añadir srcset</b> al logo y al retrato. <span class="esf">30 min</span></li>
+        <li><b>Quitar 'unsafe-inline' de la CSP</b> con huellas de los catorce scripts en línea y sin los diez onclick del creador de plantillas. <span class="esf">medio día</span></li>
+        <li><b>Meter en el HTML el CSS de lo primero que se ve</b>, para que la portada no espere a la hoja de estilos (160 ms en móvil). <span class="esf">2–3 h</span></li>
+        <li><b>Versionar el script de analítica</b> (/u/s.js) para darle también un año de caché. <span class="esf">30 min</span></li>
       </ol>
     </div>
 
@@ -197,7 +203,7 @@ hoy              rend 99  FCP 1,4 s  LCP 1,9 s  SI 1,4 s  TBT  66 ms  221 KB  14
       hola@raiatech.com
     </div>
 
-    <div class="aviso">Análisis técnico de las páginas públicas de fnfanalytics.com. La primera versión es la del 11 de julio de 2026, recuperada de su repositorio; las dos se midieron el 30 de noviembre de 2026 con las mismas herramientas. Las notas por área son mi valoración a partir de esas mediciones. Los tiempos de arreglo son estimaciones.</div>
+    <div class="aviso">Análisis técnico de las páginas públicas de fnfanalytics.com. La primera versión es la del 11 de julio de 2026, recuperada de su repositorio; las dos se midieron el 30 de noviembre de 2026 con las mismas herramientas. Las notas por área son mi valoración a partir de esas mediciones. Los arreglos de seguridad, caché e imágenes se hicieron y se volvieron a medir el mismo día. Los tiempos de lo siguiente son estimaciones.</div>
   </main>
 
   <footer>

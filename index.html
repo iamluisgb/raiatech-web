@@ -6,10 +6,10 @@
 <title>Raiatech: auditorías técnicas e ingeniero de IA en tu equipo</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="Auditorías técnicas de software (webs, apps, APIs, datos y sistemas con IA), e ingeniero integrado en tu equipo para llevar sistemas con IA a producción. Por Luis González, SRE e ingeniero de IA.">
+<meta name="description" content="Auditorías técnicas de software (webs, apps, apps hechas con IA, APIs, datos y sistemas con IA), e ingeniero integrado en tu equipo para llevar sistemas con IA a producción. Por Luis González, SRE e ingeniero de IA.">
 <link rel="canonical" href="https://raiatech.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Raiatech", "url": "https://raiatech.com/", "email": "hola@raiatech.com", "areaServed": "ES", "founder": {"@type": "Person", "name": "Luis González Bernal", "url": "https://luisgonzalezbernal.com/"}, "description": "Auditorías técnicas de software (webs, apps, APIs, datos y sistemas con IA), e ingeniero integrado en tu equipo para llevar sistemas con IA a producción."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Raiatech", "url": "https://raiatech.com/", "email": "hola@raiatech.com", "areaServed": "ES", "founder": {"@type": "Person", "name": "Luis González Bernal", "url": "https://luisgonzalezbernal.com/"}, "description": "Auditorías técnicas de software (webs, apps, apps hechas con IA, APIs, datos y sistemas con IA), e ingeniero integrado en tu equipo para llevar sistemas con IA a producción."}</script>
 <script>(function(){var t;try{t=localStorage.getItem('tema')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')})()</script>
 <link rel="stylesheet" href="assets/raiatech.css">
 <style>
@@ -157,10 +157,10 @@ h2{font-family:var(--display);font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1
 </svg>
     </div>
     <div class="grid2">
-      <div class="card">
+      <div class="card" id="auditoria">
         <h3>Auditoría técnica</h3>
-        <p>Reviso tu software con mediciones y evidencia, y te digo qué arreglar primero. Tres paquetes, según lo que tengas:</p>
-        <ul class="paquetes"><li><b>Tu web o tu app</b><span>3-5 días</span><small>Rendimiento, móvil y accesibilidad, SEO, seguridad básica y experiencia de uso.</small></li><li><b>Fiabilidad de tu servicio</b><span>1 semana</span><small>Monitorización y alertas, despliegues y vuelta atrás, copias de seguridad, puntos únicos de fallo y coste de la nube.</small></li><li><b>Tu sistema con IA</b><span>1 semana</span><small>Cómo se mide la calidad de las respuestas, qué pasa cuando inventa o falla el proveedor, coste por tarea, datos y privacidad.</small></li></ul>
+        <p>Reviso tu software con mediciones y evidencia, y te digo qué arreglar primero. Cuatro paquetes, según lo que tengas:</p>
+        <ul class="paquetes"><li><b>Tu web o tu app</b><span>3-5 días</span><small>Rendimiento, móvil y accesibilidad, SEO, seguridad básica y experiencia de uso.</small></li><li><b>Tu app hecha con IA</b><span>3-5 días</span><small>Para apps hechas con Lovable, Cursor, Bolt o Replit que ya tienen usuarios: si un usuario puede ver los datos de otro, claves en el código, pagos, pruebas y coste por usuario.</small></li><li><b>Fiabilidad de tu servicio</b><span>1 semana</span><small>Monitorización y alertas, despliegues y vuelta atrás, copias de seguridad, puntos únicos de fallo y coste de la nube.</small></li><li><b>Tu sistema con IA</b><span>1 semana</span><small>Cómo se mide la calidad de las respuestas, qué pasa cuando inventa o falla el proveedor y coste por tarea. Y lo que pide la ley: avisar de que se habla con una IA, dónde viven los datos y si el proveedor entrena con ellos.</small></li></ul>
         <div class="score" aria-label="Ejemplo: notas reales de la auditoría de luisgonzalezbernal.com">
           <div>Rendimiento<i style="--p:100%"></i><b>4/4</b></div>
           <div>Móvil y accesibilidad<i style="--p:100%"></i><b>4/4</b></div>
@@ -194,10 +194,15 @@ h2{font-family:var(--display);font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1
   <section id="para"><div class="wrap">
     <p class="label"><span class="n">02</span> / Para quién</p>
     <h2>¿Te suena alguno de estos casos?</h2>
-    <div class="grid3" style="margin-top:24px">
+    <div class="grid2" style="margin-top:24px">
       <div class="col">
         <h3>Empresas de software</h3>
         <ul><li>Tienes un prototipo de IA que luce en la demo y nadie se atreve a poner en producción</li><li>Tu equipo está volcado en el producto y el proyecto de IA nunca empieza</li><li>Algo falla de vez en cuando y os enteráis por los clientes</li></ul>
+      </div>
+      <div class="col">
+        <h3>Quien hizo su app con IA</h3>
+        <ul><li>La hiciste con Lovable, Cursor o Bolt y ya tiene usuarios, quizá de pago</li><li>No sabes si un usuario puede ver los datos de otro</li><li>Cada arreglo que le pides a la IA rompe otra cosa</li></ul>
+        <p class="pie">Una <a href="#auditoria">auditoría de tu app</a> en 3-5 días, a precio cerrado, con los arreglos por orden.</p>
       </div>
       <div class="col">
         <h3>Pymes sin equipo técnico</h3>

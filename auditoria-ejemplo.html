@@ -93,15 +93,15 @@
 
   <main>
     <p class="cliente">Food &amp; Farm Analytics · fnfanalytics.com</p>
-    <h1>9,2 sobre 10. La primera versión metía toda la web en un solo archivo de 319 KB; hoy carga en 1,4 s, va detrás de Cloudflare y lleva las seis cabeceras de seguridad.</h1>
+    <h1>9,5 sobre 10. La primera versión metía toda la web en un solo archivo de 319 KB; hoy carga en 1,4 s, va detrás de Cloudflare y lleva las seis cabeceras de seguridad.</h1>
     <p class="sub">Auditoría técnica de la web de Food &amp; Farm Analytics, uno de mis productos: la primera versión, publicada el 11 de julio de 2026, frente a la de hoy. Es el paquete «Tu web o tu app».</p>
 
     <div class="dato">
-      <span class="n">9,2</span>
+      <span class="n">9,5</span>
       <p>sobre 10 con el <a href="metodo">método v1</a>: Lighthouse, Mozilla Observatory, LSSI y RGPD</p>
     </div>
 
-    <p class="veredicto">La primera versión era una sola página con las fuentes y las imágenes metidas dentro del HTML: nada se guardaba en caché y en un móvil con 4G lenta tardaba 4,7 segundos en pintarse. Tampoco tenía por dónde entrar Google, y el formulario mandaba los correos a un servicio de terceros sin política de privacidad. Todo eso está arreglado, y el 30 de noviembre la web pasó a ir detrás de Cloudflare con las seis cabeceras de seguridad. Le quedan dos cosas para el 10: la política de seguridad aún permite scripts escritos dentro de las páginas, y el aviso legal no da NIF ni domicilio.</p>
+    <p class="veredicto">La primera versión era una sola página con las fuentes y las imágenes metidas dentro del HTML: nada se guardaba en caché y en un móvil con 4G lenta tardaba 4,7 segundos en pintarse. Tampoco tenía por dónde entrar Google, y el formulario mandaba los correos a un servicio de terceros sin política de privacidad. Todo eso está arreglado, y el 30 de noviembre la web pasó a ir detrás de Cloudflare con las seis cabeceras de seguridad. El 1 de diciembre su política de seguridad dejó de admitir scripts escritos dentro de las páginas, y Mozilla le da A+. Para el 10 solo le falta que el aviso legal diga NIF y domicilio.</p>
 
     <h2>Antes y después</h2>
     <table class="ad"><thead><tr><th></th><th>Primera versión</th><th>Hoy</th></tr></thead><tbody>
@@ -117,14 +117,14 @@
 
     <h2>Nota por área</h2>
     <table class="scorecard"><tbody>
-      <tr><td>Desempeño<small class="peso">20 %</small></td><td class="n">9,6</td><td class="c">Lighthouse móvil 96 (mediana de 3); LCP 2,3 s, CLS 0</td></tr>
+      <tr><td>Desempeño<small class="peso">20 %</small></td><td class="n">9,5</td><td class="c">Lighthouse móvil 95 (mediana de 3); LCP 2,8 s, CLS 0</td></tr>
       <tr><td>Accesibilidad<small class="peso">20 %</small></td><td class="n">10</td><td class="c">Lighthouse 100; solo la parte de WCAG que se comprueba de forma automática</td></tr>
-      <tr><td>Seguridad<small class="peso">15 %</small></td><td class="n">8</td><td class="c">Observatory B+ (80 puntos; por encima de 100 cuenta como 100)</td></tr>
+      <tr><td>Seguridad<small class="peso">15 %</small></td><td class="n">10</td><td class="c">Observatory A+ (115 puntos; por encima de 100 cuenta como 100)</td></tr>
       <tr><td>Encontrabilidad<small class="peso">20 %</small></td><td class="n">10</td><td class="c">Lighthouse SEO 100</td></tr>
       <tr><td>Buenas prácticas<small class="peso">10 %</small></td><td class="n">10</td><td class="c">Lighthouse buenas prácticas 100</td></tr>
       <tr><td>Cumplimiento legal<small class="peso">15 %</small></td><td class="n">7,5</td><td class="c">3 de 4 comprobaciones; falla: identificación del titular (LSSI art. 10.1 a) y e))</td></tr>
     </tbody></table>
-    <p class="ad-nota">Medido el 1 de diciembre de 2026 con el <a href="metodo">método v1</a>, perfil «web informativa»: cada área sale de una herramienta o una norma de referencia, y la nota (9,2) es su media ponderada.</p>
+    <p class="ad-nota">Medido el 1 de diciembre de 2026 con el <a href="metodo">método v1</a>, perfil «web informativa»: cada área sale de una herramienta o una norma de referencia, y la nota (9,5) es su media ponderada.</p>
 
     <h2>Cómo se ve</h2>
     <div class="capturas">
@@ -140,9 +140,8 @@
           <p class="h-esf">15 minutos, cuando el titular decida qué datos publica</p>
         </li>
         <li>
-          <div class="h-cab"><span class="estado mejorable">Mejorable</span><b>La política de seguridad aún permite scripts en línea</b></div>
-          <p class="h-neg">Si alguien lograra colar código en una página, el navegador lo ejecutaría. Las seis cabeceras están puestas, pero esta deja una puerta abierta.</p><p class="h-tec">Content-Security-Policy con 'unsafe-inline' en script-src: Mozilla Observatory resta 20 puntos (B+, 80). Se cierra con huellas sha256 de los catorce scripts en línea y quitando los diez onclick del creador de plantillas.</p>
-          <p class="h-esf">medio día</p>
+          <div class="h-cab"><span class="estado bien">Arreglado</span><b>La política de seguridad permitía scripts en línea</b></div>
+          <p class="h-neg">Si alguien lograra colar código en una página, el navegador lo habría ejecutado. Ahora solo ejecuta los scripts que la propia web marca en cada visita.</p><p class="h-tec">La CSP llevaba 'unsafe-inline' en script-src (Mozilla Observatory restaba 20 puntos: B+, 80). Ahora el Worker pone un nonce distinto en cada respuesta a cada &lt;script&gt;, y los diez onclick del creador de plantillas pasaron a addEventListener. Observatory: A+, 115; las 264 páginas, sin ninguna infracción.</p>
         </li>
         <li>
           <div class="h-cab"><span class="estado bien">Arreglado</span><b>Ninguna cabecera de seguridad</b></div>
@@ -201,8 +200,7 @@ hoy              rend 99  FCP 1,4 s  LCP 1,9 s  SI 1,4 s  TBT  66 ms  221 KB  14
     <div class="hacemos">
       <h3>Qué haría yo</h3>
       <ol>
-        <li><b>Completar el aviso legal</b> con NIF y domicilio. <span class="esf">15 min</span></li>
-        <li><b>Quitar 'unsafe-inline' de la CSP</b> con huellas de los scripts en línea y sin los onclick. <span class="esf">medio día</span></li>
+        <li><b>Completar el aviso legal</b> con NIF y domicilio: es lo único que separa la web del 10. <span class="esf">15 min</span></li>
         <li><b>Meter en el HTML el CSS de lo primero que se ve</b>, para que la portada no espere a la hoja de estilos. <span class="esf">2–3 h</span></li>
       </ol>
     </div>

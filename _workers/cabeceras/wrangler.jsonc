@@ -1,0 +1,15 @@
+// Delante de GitHub Pages en raiatech.com: cabeceras de seguridad, nonce para los scripts en línea
+// y caché de estáticos. No toca el contenido. Mismo esquema que fnf-cabeceras (fnfanalytics-web).
+// Deploy: `npx wrangler deploy` desde este directorio, con CLOUDFLARE_API_TOKEN.
+// Requiere el DNS de raiatech.com y www en «proxied»; para quitarlo, «DNS only».
+// Solo el dominio raíz y www: los subdominios (bookreader, arete, lab…) tienen lo suyo.
+{
+  "name": "raiatech-cabeceras",
+  "main": "src/index.js",
+  "compatibility_date": "2026-07-01",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "raiatech.com/*", "zone_name": "raiatech.com" },
+    { "pattern": "www.raiatech.com/*", "zone_name": "raiatech.com" }
+  ]
+}

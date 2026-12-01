@@ -147,7 +147,7 @@
       <p class="lead">Casa rural con piscina, barbacoa y capacidad para 8 personas, a 15 minutos de Badajoz.</p>
       <p class="from">Desde <b>95 €</b>/noche</p>
 
-      <form class="booker" onsubmit="return false">
+      <form class="booker">
         <div class="field"><label for="in">Entrada</label><input id="in" type="date"></div>
         <div class="field"><label for="out">Salida</label><input id="out" type="date"></div>
         <div class="field"><label for="gu">Huéspedes</label>
@@ -275,7 +275,7 @@
         </ul>
         <div class="btn-row"><a class="btn btn--accent" href="https://wa.me/34924000001">Preguntar por WhatsApp</a></div>
       </div>
-      <form class="form" onsubmit="return false">
+      <form class="form">
         <div class="field"><label for="n">Nombre</label><input id="n" placeholder="Tu nombre" required></div>
         <div class="field"><label for="t">Teléfono o email</label><input id="t" placeholder="Para responderte" required></div>
         <div class="field"><label for="f">Fechas</label><input id="f" placeholder="Ej.: 12–15 de octubre"></div>
@@ -313,9 +313,10 @@
 <!-- Arreglo 5: cookies discretas abajo, sin tapar el hero ni el mensaje principal -->
 <div class="cookies" id="cookies">
   <p>Usamos cookies propias para recordar tus fechas. Nada de publicidad de terceros.</p>
-  <button class="no" onclick="document.getElementById('cookies').remove()">Rechazar</button>
-  <button class="ok" onclick="document.getElementById('cookies').remove()">Aceptar</button>
+  <button class="no">Rechazar</button>
+  <button class="ok">Aceptar</button>
 </div>
 
+<script src="../shared/demo.js" defer></script>
 </body>
 </html>

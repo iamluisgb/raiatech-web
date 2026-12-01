@@ -62,6 +62,7 @@
   .scorecard td.c{color:var(--on-surface);font-size:14.5px}
   .capturas{display:grid;grid-template-columns:1fr;gap:16px;margin:0}
   .capturas figure{margin:0}
+  .scorecard small.peso{display:block;font:400 12px var(--mono);color:var(--on-surface)}
   .capturas img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
   .capturas figcaption{font-size:13px;color:var(--on-surface);margin-top:7px}
   @media(min-width:560px){.capturas{grid-template-columns:1fr 1fr;align-items:start}}
@@ -87,25 +88,24 @@
 
   <header>
     <a class="logo" href="./" style="color:inherit;text-decoration:none"><svg class="simbolo" viewBox="28 46 317 704" aria-hidden="true"><path stroke="none" d="M 189.1 65 C 175.3 71.3,159 85.6,159 91.5 C 159 106.1,199.5 102.9,209.9 87.5 C 219.6 73.2,205.3 57.7,189.1 65 M 179 149.6 C 177.6 149.9,172.4 151.5,167.3 153.2 C 158.2 156.4,158.2 156.4,151.7 153.1 C 141.5 147.9,132 148.6,125.5 155 C 121 159.5,120.8 159.5,115.2 159 C 86.3 156.6,58.4 160.8,52.1 168.3 C 50.9 169.9,44.5 184.5,43 189.2 C 39.5 200.5,55.9 205.1,100 205.2 C 123.7 205.3,122.3 204.1,125.6 227.9 C 127.7 243.6,127.4 244.5,118.1 247.9 C 107 251.9,101.8 263.9,106.9 273.9 C 109.1 278.1,119.4 287.6,128.4 293.5 C 134.8 297.7,136.8 300.9,135.7 305.2 C 134.5 309.9,131.7 310.3,101.5 310.5 C 66.6 310.7,61.1 312,58 321.5 C 54.9 330.8,60.9 337.2,78.7 343.8 C 112.8 356.5,108.7 355.5,126.2 355.5 C 145.1 355.5,144.5 355.2,146.5 367.6 C 149.8 387.4,149.2 388.4,132.5 389.3 C 126.7 389.7,121.8 390.8,114.5 393.4 C 109 395.4,99 398.4,92.2 400 C 66.5 406.2,63.1 413.3,80.3 424.7 C 91.5 432.2,97.5 433.7,127.2 436.4 C 158.3 439.1,158.9 439.5,159.2 454 C 159.4 463.7,156.1 464.9,127 465 C 100.1 465,92.8 467.1,84.7 477.2 C 76.4 487.5,80.5 494.7,99.5 503.2 C 130 517,133.3 517.4,157.6 509.9 C 165.6 507.5,171.2 512.7,167.8 519.7 C 166.3 522.8,168.1 522.6,144 522 C 126.4 521.5,102.7 527.2,97.4 533.1 C 95.2 535.5,91 550,91 555.1 C 91 564.7,106.6 568.1,150.2 567.9 C 177.5 567.9,176.5 567.3,179 583 C 181.6 599.6,180.1 602,168.5 600 C 148.4 596.6,110.8 603.5,103.7 612 C 100.4 615.9,98.2 634.5,100.4 638.9 C 104.5 646.7,117.2 648.6,155.5 647.2 C 190.4 645.9,188.4 645,191 663.1 C 193 677.3,191.9 678.3,175.2 677.4 C 159.7 676.5,152.1 677.9,143.7 683.1 C 140.3 685.3,133.4 689,128.3 691.4 C 109.1 700.6,113.2 707.3,143.7 716.4 C 160.7 721.5,167.9 722.4,186.9 721.7 C 206 721,207 721.3,215.4 728.9 C 224.3 737,227.7 737.3,233.9 730.6 C 237 727.3,241.7 726,250.5 726 C 279.2 726,300 721.5,313.5 712.5 C 331.6 700.5,329.5 692.5,306.6 686.3 C 301.6 685,293.2 682.2,287.9 680.1 C 274.6 674.7,268.5 673.6,256.4 674.3 C 242.5 675.2,240 672.9,240 659.3 C 240 650.6,240.6 650.4,268.2 649.7 C 294.4 649.1,299.5 648.2,312.6 642.1 C 332.9 632.5,331.1 624.6,307.1 618.5 C 301.4 617.1,292.1 614.1,286.3 611.9 C 270.6 606,264.8 604.9,249.6 605.1 C 231.9 605.3,231 604.7,229.4 591.2 C 228.5 583,230.1 581.4,240.8 579.5 C 284.7 571.9,301.5 565.1,307.4 552.6 C 312.8 541.2,305.3 536,280.1 533.5 C 272.1 532.6,261.8 531,257.1 529.9 C 252.1 528.7,243.2 527.5,235.8 527.1 C 222.2 526.5,220.7 525.9,219.5 520.9 C 218 514.8,220.8 513.7,239.7 512.8 C 258.9 512,265.8 510.7,280.4 505 C 306.5 494.8,308.8 485.7,287 479 C 283.4 477.8,275.7 474.7,269.9 472 C 253.5 464.2,244.5 462.8,227.4 465.4 C 212.6 467.6,210.6 466.4,208.8 454 C 207 441.6,209.1 439.9,229 438 C 244.1 436.6,252.9 433.8,262.3 427.4 C 280.8 414.8,278.6 405.4,255.8 399.1 C 251.5 398,244.1 395.2,239.2 393 C 227.9 388,221.5 386.6,212.1 387.3 C 199.8 388.2,198.9 387.4,196.5 372.3 C 193.9 356.4,195.7 354,209.7 354 C 234.9 353.9,249.6 351.2,267.6 343.3 C 291.5 332.9,291.6 324.2,268 318 C 263.3 316.7,255 313.8,249.5 311.5 C 232.7 304.3,223.4 302.9,208.5 305.1 C 186.8 308.3,186.9 308.4,183.4 284.6 C 179.8 261,180.5 259.6,193.8 262.6 C 211.1 266.5,225.2 264.7,244 256.1 C 250.9 252.9,258.1 249.7,260 249 C 273.6 243.6,276.5 235.9,268.2 227.3 C 260.7 219.6,249 216.5,231 217.4 C 173.6 220.4,172.9 220.2,171.3 203.7 C 170.4 193.9,172.2 192.6,184.4 193.5 C 193.7 194.2,224 192.8,240.9 190.9 C 261.9 188.5,267.2 183.1,259.2 172.2 C 257.2 169.4,254.3 165,252.8 162.6 C 247.3 153.3,234.3 149.9,202 149.5 C 190.7 149.3,180.4 149.4,179 149.6"/></svg>raia<span>tech</span></a>
-    <div class="fecha">30 nov 2026</div>
+    <div class="fecha">1 dic 2026</div>
   </header>
 
   <main>
     <p class="cliente">Food &amp; Farm Analytics · fnfanalytics.com</p>
-    <h1>Del 4,8 al 10. La primera versión metía toda la web en un solo archivo de 319 KB; hoy pesa 213 KB, va detrás de Cloudflare y lleva las seis cabeceras de seguridad.</h1>
+    <h1>9,2 sobre 10. La primera versión metía toda la web en un solo archivo de 319 KB; hoy carga en 1,4 s, va detrás de Cloudflare y lleva las seis cabeceras de seguridad.</h1>
     <p class="sub">Auditoría técnica de la web de Food &amp; Farm Analytics, uno de mis productos: la primera versión, publicada el 11 de julio de 2026, frente a la de hoy. Es el paquete «Tu web o tu app».</p>
 
     <div class="dato">
-      <span class="n">4,8 → 10</span>
-      <p>sobre 10: la primera versión y la de hoy, medidas con el mismo método</p>
+      <span class="n">9,2</span>
+      <p>sobre 10 con el <a href="metodo">método v1</a>: Lighthouse, Mozilla Observatory, LSSI y RGPD</p>
     </div>
 
-    <p class="veredicto">La primera versión era una sola página con las fuentes y las imágenes metidas dentro del HTML: nada se guardaba en caché y en un móvil con 4G lenta tardaba 4,7 segundos en pintarse. Tampoco tenía por dónde entrar Google, y el formulario mandaba los correos a un servicio de terceros sin política de privacidad. El 30 de noviembre por la mañana, con todo eso ya arreglado, la nota era un 8,5: faltaba lo que GitHub Pages no deja hacer, las cabeceras de seguridad, la compresión brotli y una caché larga. Lo arreglé el mismo día poniendo Cloudflare delante, y volví a medir.</p>
+    <p class="veredicto">La primera versión era una sola página con las fuentes y las imágenes metidas dentro del HTML: nada se guardaba en caché y en un móvil con 4G lenta tardaba 4,7 segundos en pintarse. Tampoco tenía por dónde entrar Google, y el formulario mandaba los correos a un servicio de terceros sin política de privacidad. Todo eso está arreglado, y el 30 de noviembre la web pasó a ir detrás de Cloudflare con las seis cabeceras de seguridad. Le quedan dos cosas para el 10: la política de seguridad aún permite scripts escritos dentro de las páginas, y el aviso legal no da NIF ni domicilio.</p>
 
     <h2>Antes y después</h2>
     <table class="ad"><thead><tr><th></th><th>Primera versión</th><th>Hoy</th></tr></thead><tbody>
-      <tr><td>Nota</td><td class="antes">4,8/10</td><td class="despues">10/10</td></tr>
-      <tr><td>Rendimiento en móvil (Lighthouse)</td><td class="antes">72</td><td class="despues">99</td></tr>
+            <tr><td>Rendimiento en móvil (Lighthouse)</td><td class="antes">72</td><td class="despues">99</td></tr>
       <tr><td>Hasta pintarse, móvil con 4G lenta</td><td class="antes">4,7 s</td><td class="despues">1,4 s</td></tr>
       <tr><td>Bloqueo del navegador</td><td class="antes">799 ms</td><td class="despues">80 ms</td></tr>
       <tr><td>Peso de la portada</td><td class="antes">319 KB</td><td class="despues">213 KB</td></tr>
@@ -117,13 +117,14 @@
 
     <h2>Nota por área</h2>
     <table class="scorecard"><tbody>
-      <tr><td>Rendimiento</td><td class="n"><s>5</s> 10</td><td class="c">Lighthouse móvil 72 → 99; LCP 2,6 → 1,9 s; fuentes e imágenes fuera del HTML y HTML en caché en Cloudflare</td></tr>
-      <tr><td>Móvil y accesibilidad</td><td class="n"><s>7,5</s> 10</td><td class="c">Accesibilidad 96 → 100; cada imagen, al tamaño al que se muestra</td></tr>
-      <tr><td>SEO y estructura</td><td class="n"><s>3,8</s> 10</td><td class="c">SEO 92 → 100; robots.txt, sitemap de 199 URL, og:image y datos estructurados</td></tr>
-      <tr><td>Seguridad</td><td class="n"><s>2,5</s> 10</td><td class="c">Seis de seis cabeceras, security.txt, TLS 1.2 como mínimo y formulario en un Worker propio</td></tr>
-      <tr><td>Higiene y UX</td><td class="n"><s>5</s> 10</td><td class="c">Sin errores de consola; brotli, CSS minificado y un año de caché para los estáticos</td></tr>
+      <tr><td>Desempeño<small class="peso">20 %</small></td><td class="n">9,6</td><td class="c">Lighthouse móvil 96 (mediana de 3); LCP 2,3 s, CLS 0</td></tr>
+      <tr><td>Accesibilidad<small class="peso">20 %</small></td><td class="n">10</td><td class="c">Lighthouse 100; solo la parte de WCAG que se comprueba de forma automática</td></tr>
+      <tr><td>Seguridad<small class="peso">15 %</small></td><td class="n">8</td><td class="c">Observatory B+ (80 puntos; por encima de 100 cuenta como 100)</td></tr>
+      <tr><td>Encontrabilidad<small class="peso">20 %</small></td><td class="n">10</td><td class="c">Lighthouse SEO 100</td></tr>
+      <tr><td>Buenas prácticas<small class="peso">10 %</small></td><td class="n">10</td><td class="c">Lighthouse buenas prácticas 100</td></tr>
+      <tr><td>Cumplimiento legal<small class="peso">15 %</small></td><td class="n">7,5</td><td class="c">3 de 4 comprobaciones; falla: identificación del titular (LSSI art. 10.1 a) y e))</td></tr>
     </tbody></table>
-    <p class="ad-nota">Notas sobre 10; la global es la media de las cinco áreas.</p>
+    <p class="ad-nota">Medido el 1 de diciembre de 2026 con el <a href="metodo">método v1</a>, perfil «web informativa»: cada área sale de una herramienta o una norma de referencia, y la nota (9,2) es su media ponderada.</p>
 
     <h2>Cómo se ve</h2>
     <div class="capturas">
@@ -133,6 +134,16 @@
 
     <h2>Lo que encontré</h2>
     <ul class="lista">
+        <li>
+          <div class="h-cab"><span class="estado malo">Falla</span><b>El aviso legal no dice quién es el titular</b></div>
+          <p class="h-neg">La ley pide que una web con actividad económica diga quién está detrás: nombre, domicilio y NIF. Aquí solo hay nombre y correo.</p><p class="h-tec">LSSI art. 10.1 a) y e). El aviso legal está enlazado desde todas las páginas, pero no da NIF ni domicilio.</p>
+          <p class="h-esf">15 minutos, cuando el titular decida qué datos publica</p>
+        </li>
+        <li>
+          <div class="h-cab"><span class="estado mejorable">Mejorable</span><b>La política de seguridad aún permite scripts en línea</b></div>
+          <p class="h-neg">Si alguien lograra colar código en una página, el navegador lo ejecutaría. Las seis cabeceras están puestas, pero esta deja una puerta abierta.</p><p class="h-tec">Content-Security-Policy con 'unsafe-inline' en script-src: Mozilla Observatory resta 20 puntos (B+, 80). Se cierra con huellas sha256 de los catorce scripts en línea y quitando los diez onclick del creador de plantillas.</p>
+          <p class="h-esf">medio día</p>
+        </li>
         <li>
           <div class="h-cab"><span class="estado bien">Arreglado</span><b>Ninguna cabecera de seguridad</b></div>
           <p class="h-neg">El navegador no recibía ninguna instrucción de seguridad: otra web podía cargar esta dentro de un marco y no había dónde avisar de un fallo. Ahora recibe las seis y solo ejecuta código de la propia web y de los servicios que usa.</p><p class="h-tec">GitHub Pages no deja ponerlas, así que la web va ahora detrás de Cloudflare y un Worker añade HSTS, Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy y Permissions-Policy. La CSP se probó en las 264 páginas sin ninguna infracción. /.well-known/security.txt publicado y TLS 1.2 como mínimo.</p>
@@ -188,11 +199,11 @@ hoy              rend 99  FCP 1,4 s  LCP 1,9 s  SI 1,4 s  TBT  66 ms  221 KB  14
     </ul>
 
     <div class="hacemos">
-      <h3>Lo siguiente, si se quiere apurar</h3>
+      <h3>Qué haría yo</h3>
       <ol>
-        <li><b>Quitar 'unsafe-inline' de la CSP</b> con huellas de los catorce scripts en línea y sin los diez onclick del creador de plantillas. <span class="esf">medio día</span></li>
-        <li><b>Meter en el HTML el CSS de lo primero que se ve</b>, para que la portada no espere a la hoja de estilos (160 ms en móvil). <span class="esf">2–3 h</span></li>
-        <li><b>Versionar el script de analítica</b> (/u/s.js) para darle también un año de caché. <span class="esf">30 min</span></li>
+        <li><b>Completar el aviso legal</b> con NIF y domicilio. <span class="esf">15 min</span></li>
+        <li><b>Quitar 'unsafe-inline' de la CSP</b> con huellas de los scripts en línea y sin los onclick. <span class="esf">medio día</span></li>
+        <li><b>Meter en el HTML el CSS de lo primero que se ve</b>, para que la portada no espere a la hoja de estilos. <span class="esf">2–3 h</span></li>
       </ol>
     </div>
 
@@ -204,12 +215,12 @@ hoy              rend 99  FCP 1,4 s  LCP 1,9 s  SI 1,4 s  TBT  66 ms  221 KB  14
       hola@raiatech.com
     </div>
 
-    <div class="aviso">Análisis técnico de las páginas públicas de fnfanalytics.com. La primera versión es la del 11 de julio de 2026, recuperada de su repositorio; las dos se midieron el 30 de noviembre de 2026 con las mismas herramientas. Las notas por área son mi valoración a partir de esas mediciones. Los arreglos de seguridad, caché e imágenes se hicieron y se volvieron a medir el mismo día. Los tiempos de lo siguiente son estimaciones.</div>
+    <div class="aviso">Análisis técnico de las páginas públicas de fnfanalytics.com. La primera versión es la del 11 de julio de 2026, recuperada de su repositorio; las dos se midieron el 30 de noviembre de 2026 con las mismas herramientas. La nota sale del método v1 (raiatech.com/metodo), no de mi valoración. Los tiempos de arreglo son estimaciones.</div>
   </main>
 
   <footer>
     <span>Raiatech · España</span>
-    <span>Informe hecho a mano el 30 nov 2026</span>
+    <span>Informe del 1 dic 2026 · método v1</span>
   </footer>
 
 </div>

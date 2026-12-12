@@ -30,7 +30,7 @@ Reglas:
 - Verde y carmín solo significan «bien» y «mal», siempre con su etiqueta de texto.
 - Sin barras de acento laterales (`border-left` de color) para marcar estado. Sin retícula de fondo.
 - Tipografía: Space Grotesk (titulares), Inter (texto), JetBrains Mono (datos y etiquetas).
-- Logo: ramiforme del panel 4 de Puerto Roque (`images/raiatech-simbolo.svg`, también inline en la cabecera) + «raia**tech**».
+- Logo: silueta del ramiforme calcada del calco del panel 4 de Puerto Roque (diciembre 2026; un solo path, `fill-rule="evenodd"`, `viewBox="70 72 114 354"`): `images/raiatech-simbolo.svg`, también inline en la cabecera (`.simbolo`, 10×30 px) y en la firma del pie, + «raia**tech**». `favicon.svg` y `apple-touch-icon.png` (ocre sobre carbón, 180×180) usan la misma silueta.
 
 ## Contenido
 

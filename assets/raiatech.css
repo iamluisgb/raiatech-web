@@ -16,7 +16,7 @@ body>header .wrap{display:flex;align-items:center;justify-content:space-between;
 .logo{font-family:var(--display);font-weight:700;font-size:1.1rem;letter-spacing:-.02em;text-decoration:none}
 .logo span{color:var(--acento)}
 .logo{display:inline-flex;align-items:center}
-.logo .simbolo{width:13px;height:28px;margin-right:7px;stroke:var(--ocre);fill:var(--ocre)}
+.logo .simbolo{width:10px;height:30px;margin-right:7px;stroke:var(--ocre);fill:var(--ocre)}
 nav{display:flex;align-items:center;gap:22px;font-size:.9rem}
 nav a{color:var(--on-surface);text-decoration:none}
 nav a:hover{color:var(--acento)}
@@ -82,8 +82,8 @@ a.card:hover{border-color:var(--acento)}
 .dibujo text.ac{fill:var(--acento)}
 
 /* Firma del pie: el ramiforme se dibuja al verse (assets/site.js añade .visto) */
-svg.firma{width:22px;height:48px;color:var(--ocre);flex:none}
-svg.firma path{fill:currentColor;stroke:currentColor;stroke-width:4}
+svg.firma{width:16px;height:48px;color:var(--ocre);flex:none}
+svg.firma path{fill:currentColor;stroke:currentColor;stroke-width:2}
 .anima svg.firma path{fill-opacity:0;stroke-dasharray:var(--largo,6000);stroke-dashoffset:var(--largo,6000)}
 .anima svg.firma.visto path{stroke-dashoffset:0;fill-opacity:1;transition:stroke-dashoffset 2.4s cubic-bezier(.4,0,.2,1),fill-opacity .8s 1.9s}
 .logo:hover .simbolo{transform:rotate(-6deg)}

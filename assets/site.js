@@ -2,7 +2,10 @@
 // 1. Botón de tema en la cabecera: claro/oscuro. Sigue al sistema hasta que eliges;
 //    la elección se guarda en localStorage («tema»). El <head> de cada página fija
 //    data-theme antes de pintar para que no parpadee.
-// 2. Firma del pie: el ramiforme se dibuja la primera vez que se ve.
+// 2. Menú de móvil: el enlace .menu (href="#secciones") abre la píldora como desplegable.
+//    Sin JS funciona con :target; con JS es un botón con aria-expanded, Escape cierra y
+//    devuelve el foco, y se cierra al elegir un enlace, al tocar fuera o al salir el foco.
+// 3. Firma del pie: el ramiforme se dibuja la primera vez que se ve.
 (function () {
   var raiz = document.documentElement, clave = 'tema';
   var sistema = matchMedia('(prefers-color-scheme: light)');
@@ -11,7 +14,7 @@
   if (!raiz.dataset.theme) aplicar(guardado() || (sistema.matches ? 'light' : 'dark'));
   sistema.addEventListener('change', function (e) { if (!guardado()) aplicar(e.matches ? 'light' : 'dark'); });
 
-  var nav = document.querySelector('body>header nav') || document.querySelector('body>header .wrap');
+  var nav = document.querySelector('body>header .acciones') || document.querySelector('body>header nav') || document.querySelector('body>header .wrap');
   if (nav) {
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'tema';
@@ -25,7 +28,27 @@
       try { localStorage.setItem(clave, t); } catch (e) {}
     });
     new MutationObserver(etiqueta).observe(raiz, { attributes: true, attributeFilter: ['data-theme'] });
-    nav.appendChild(b);
+    if (nav.classList.contains('acciones')) nav.insertBefore(b, nav.firstChild); else nav.appendChild(b);
+  }
+
+  var cab = document.querySelector('body>header'), menu = cab && cab.querySelector('.menu'), secc = cab && cab.querySelector('nav');
+  if (menu && secc) {
+    menu.setAttribute('role', 'button'); menu.setAttribute('aria-expanded', 'false');
+    function abrir(si, foco) {
+      cab.classList.toggle('abierto', si);
+      menu.setAttribute('aria-expanded', si ? 'true' : 'false');
+      menu.setAttribute('aria-label', si ? 'Cerrar menú' : 'Abrir menú');
+      if (si && foco) { var a = secc.querySelector('a'); if (a) a.focus(); }
+      if (!si && foco) menu.focus();
+    }
+    function abierto() { return cab.classList.contains('abierto'); }
+    menu.addEventListener('click', function (e) { e.preventDefault(); abrir(!abierto(), e.detail === 0); });
+    menu.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); abrir(!abierto(), true); } });
+    secc.addEventListener('click', function (e) { if (e.target.closest('a') && abierto()) abrir(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && abierto()) abrir(false, true); });
+    document.addEventListener('click', function (e) { if (abierto() && !cab.contains(e.target)) abrir(false); });
+    cab.addEventListener('focusout', function (e) { if (abierto() && e.relatedTarget && !cab.contains(e.relatedTarget)) abrir(false); });
+    matchMedia('(min-width: 861px)').addEventListener('change', function (e) { if (e.matches) abrir(false); });
   }
 
   var firma = document.querySelector('body>footer svg.firma');

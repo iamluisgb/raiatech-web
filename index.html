@@ -21,10 +21,11 @@
 <style>
 .fondo{position:absolute;inset:0 0 auto;height:min(940px,100vh + 120px);overflow:hidden;pointer-events:none;z-index:0}
 .fondo::before{content:'';position:absolute;left:50%;top:0;width:max(100%,1200px);aspect-ratio:1672/941;transform:translateX(-50%);background:url(images/fondo/puerto-roque-1672.webp) center top/100% auto no-repeat;-webkit-mask-image:linear-gradient(#000 45%,rgba(0,0,0,.8) 62%,rgba(0,0,0,.35) 80%,transparent);mask-image:linear-gradient(#000 45%,rgba(0,0,0,.8) 62%,rgba(0,0,0,.35) 80%,transparent)}
-:root[data-theme=dark] .fondo::before{opacity:.2}
+/* En oscuro, el cielo de la foto aclara la franja de la barra (transparente arriba): ahí la foto va al 15 % hasta los 72 px (la altura de la barra) y llega entera a los 200 px, para que «tech» y el símbolo del logo pasen AA. */
+:root[data-theme=dark] .fondo::before{opacity:.2;-webkit-mask-image:linear-gradient(rgba(0,0,0,.15) 72px,#000 200px,#000 45%,rgba(0,0,0,.8) 62%,rgba(0,0,0,.35) 80%,transparent);mask-image:linear-gradient(rgba(0,0,0,.15) 72px,#000 200px,#000 45%,rgba(0,0,0,.8) 62%,rgba(0,0,0,.35) 80%,transparent)}
 /* Hasta 860 px el texto ocupa todo el ancho: la foto se ancla al final del bloque de texto (no a la página), así la cresta cae siempre justo bajo el subtítulo y la peña se ve detrás de los botones, mida lo que mida el titular. Hasta 640 px, un recorte centrado en la peña (puerto-roque-movil, 600×531); de 641 a 860, la foto entera. */
 @media (max-width:860px){.fondo{display:none}
-  .hero-txt::before{content:'';position:absolute;z-index:-1;pointer-events:none;left:-24px;right:-24px;bottom:-56px;aspect-ratio:1672/941;background:url(images/fondo/puerto-roque-1672.webp) 50% 100%/cover no-repeat;opacity:.8;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 80%,transparent)}
+  .hero-txt::before{content:'';position:absolute;z-index:-1;pointer-events:none;left:calc(-1*var(--gutter));right:calc(-1*var(--gutter));bottom:-56px;aspect-ratio:1672/941;background:url(images/fondo/puerto-roque-1672.webp) 50% 100%/cover no-repeat;opacity:.8;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 80%,transparent)}
   :root[data-theme=dark] .hero-txt::before{opacity:.3}}
 @media (max-width:640px){.hero-txt::before{aspect-ratio:600/531;background-image:url(images/fondo/puerto-roque-movil.webp)}}
 main.seccionada{overflow-x:clip}
@@ -33,12 +34,11 @@ main.seccionada{overflow-x:clip}
 /* Velo del hero: solo detrás de antetítulo, titular y subtítulo (.hero-tit), de izquierda (opaco lo justo para AA) a derecha (transparente). Los botones no lo necesitan (texto de 12:1 o botón opaco): entre ellos y a la derecha se ve la peña. */
 .hero-tit{position:relative}
 .hero-tit::before{content:'';position:absolute;inset:-40px -160px -64px -100vw;z-index:-1;pointer-events:none;background:linear-gradient(to right,color-mix(in srgb,var(--bg) 88%,transparent) calc(100% - 240px),transparent);-webkit-mask-image:linear-gradient(transparent,#000 40px,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(transparent,#000 40px,#000 calc(100% - 64px),transparent)}
-@media (max-width:860px){.hero-tit::before{inset:-36px -24px -36px;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(transparent,#000 36px,#000 calc(100% - 36px),transparent)}}
+@media (max-width:860px){.hero-tit::before{inset:-36px calc(-1*var(--gutter)) -36px;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(transparent,#000 36px,#000 calc(100% - 36px),transparent)}}
 .hero h1{font-size:clamp(2.2rem,5.6vw,3.9rem);margin:14px 0 22px}
 .hero h1 span{display:block}
 .hero h1 span+span{color:var(--acento)}
 .hero .demo{margin-top:48px}
-@media (min-width:1260px){.hero .demo{margin-inline:calc((100% - 1180px)/2)}}
 .modelo-ej{display:grid;gap:0;margin:0}
 .modelo-ej>div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:.9rem}
 .modelo-ej>div:first-child{border-top:0;padding-top:0}

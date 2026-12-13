@@ -51,6 +51,13 @@
     matchMedia('(min-width: 861px)').addEventListener('change', function (e) { if (e.matches) abrir(false); });
   }
 
+  if (cab) {
+    var arriba = null;
+    function mira() { var si = window.scrollY <= 4; if (si !== arriba) { arriba = si; cab.classList.toggle('arriba', si); } }
+    mira();
+    window.addEventListener('scroll', mira, { passive: true });
+  }
+
   var firma = document.querySelector('body>footer svg.firma');
   if (firma && firma.querySelector('path') && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
     var p = firma.querySelector('path');

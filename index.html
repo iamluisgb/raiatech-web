@@ -31,13 +31,13 @@
 main.seccionada{overflow-x:clip}
 .hero{padding-block:72px 56px;scroll-margin-top:72px}
 .hero-txt{max-width:780px;position:relative}
-/* Velo del hero: solo detrás de antetítulo, titular y subtítulo (.hero-tit), de izquierda (opaco lo justo para AA) a derecha (transparente). Los botones no lo necesitan (texto de 12:1 o botón opaco): entre ellos y a la derecha se ve la peña. */
-.hero-tit{position:relative}
-.hero-tit::before{content:'';position:absolute;inset:-40px -160px -64px -100vw;z-index:-1;pointer-events:none;background:linear-gradient(to right,color-mix(in srgb,var(--bg) 88%,transparent) calc(100% - 240px),transparent);-webkit-mask-image:linear-gradient(transparent,#000 40px,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(transparent,#000 40px,#000 calc(100% - 64px),transparent)}
-@media (max-width:860px){.hero-tit::before{inset:-36px calc(-1*var(--gutter)) -36px;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(transparent,#000 36px,#000 calc(100% - 36px),transparent)}}
+/* Sin velo (13-dic-2026): la peña se ve detrás del texto. El contraste lo da un halo de --bg pegado a las letras (text-shadow, no un bloque) y el subtítulo y, en oscuro, el antetítulo en --on-bg. La línea en acento lleva un halo algo más fuerte porque en claro cae sobre la cresta de la peña. Medido por píxel junto a cada letra, 360-1920 px en claro y oscuro. */
+.hero-tit,.hero .ctas .sec{text-shadow:0 0 1px var(--bg),0 0 4px var(--bg),0 0 12px var(--bg)}
+.hero .entradilla{color:var(--on-bg)}
+:root[data-theme=dark] .hero .label{color:var(--on-bg)}
 .hero h1{font-size:clamp(2.2rem,5.6vw,3.9rem);margin:14px 0 22px}
 .hero h1 span{display:block}
-.hero h1 span+span{color:var(--acento)}
+.hero h1 span+span{color:var(--acento);text-shadow:0 0 2px var(--bg),0 0 4px var(--bg),0 0 4px var(--bg),0 0 4px var(--bg),0 0 12px var(--bg),0 0 24px var(--bg)}
 .hero .demo{margin-top:48px}
 .modelo-ej{display:grid;gap:0;margin:0}
 .modelo-ej>div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:.9rem}

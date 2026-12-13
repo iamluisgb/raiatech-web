@@ -193,9 +193,11 @@ svg.firma path{fill:currentColor;stroke:currentColor;stroke-width:2}
 .p-cab span{font-weight:400;color:var(--on-surface)}
 .p-cab [data-desde]:not(.on){display:none}
 .p-cab code,.app code{font:400 .72rem var(--mono);color:var(--on-surface)}
-/* Lienzo del modelo: los puntos son del lienzo de la aplicación, no fondo de página. */
-.p-grafo{display:grid;grid-template-rows:auto 1fr;align-items:center;background:radial-gradient(circle,var(--punto) 1px,transparent 1.4px) 0 0/16px 16px,var(--bg)}
-.lienzo{position:relative;container-type:inline-size;width:100%;max-width:440px;margin-inline:auto}
+/* Lienzo del modelo: los puntos son del lienzo de la aplicación, no fondo de página.
+   El grafo se ancla arriba, bajo la cabecera del panel, como en el lienzo de un producto: cuando la propuesta
+   hace el panel más alto, el aire queda abajo (debajo del permiso) y no en un hueco encima de Cliente. */
+.p-grafo{display:grid;grid-template-rows:auto 1fr;align-items:start;background:radial-gradient(circle,var(--punto) 1px,transparent 1.4px) 0 0/16px 16px,var(--bg)}
+.lienzo{position:relative;container-type:inline-size;width:100%;max-width:440px;margin:8px auto 0}
 .grafo{display:block;width:100%;height:auto;overflow:visible;font-family:var(--font)}
 .grafo .arista{fill:none;stroke:var(--on-surface);stroke-width:1.1;opacity:.5}
 .grafo .camino{fill:none;stroke:var(--acento);stroke-width:1.8;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .7s cubic-bezier(.4,0,.2,1)}

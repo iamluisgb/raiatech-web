@@ -140,6 +140,8 @@ svg.firma path{fill:currentColor;stroke:currentColor;stroke-width:2}
 .pasos li::before{content:'0' counter(p);font-family:var(--mono);font-size:.78rem;color:var(--acento)}
 .pasos h3,.col h3{margin:0;font-family:var(--display);font-size:1.2rem;font-weight:500;letter-spacing:-.01em}
 .pasos p{margin:0;font-size:.94rem;color:var(--on-surface)}
+.pasos.tira li{padding-top:14px;gap:6px}
+.pasos.tira p{color:var(--on-bg)}
 .col{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:10px}
 .col p{margin:0;font-size:.94rem;color:var(--on-surface)}
 .col ul{margin:4px 0 0;padding-left:18px;font-size:.94rem;color:var(--on-surface);display:grid;gap:8px}

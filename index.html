@@ -60,7 +60,20 @@ main.seccionada{overflow-x:clip}
 .comparar td{color:var(--on-surface)}
 .comparar td:last-child{color:var(--on-bg)}
 .base-txt p{color:var(--on-surface);margin:0 0 14px;max-width:62ch}
-.prueba .card .pie{font-weight:600}
+.fnf{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px;align-items:start;margin-top:32px;border-top:1px solid var(--line);padding-top:24px}
+.fnf-txt{display:flex;flex-direction:column;gap:10px;max-width:48ch}
+.fnf-txt h3{margin:0;font-family:var(--display);font-size:1.2rem;font-weight:500;letter-spacing:-.01em}
+.fnf-txt p{margin:0;font-size:.94rem;color:var(--on-surface)}
+.fnf-txt a{color:var(--acento);font-weight:600}
+.fnf-logo{display:block;width:40px;height:40px;border-radius:10px;box-shadow:0 0 0 1px var(--line);margin-bottom:4px}
+.fnf-txt .premio{font-size:.8rem;margin-top:4px}
+.antes{margin-top:56px;border-top:1px solid var(--line);padding-top:24px}
+.antes>.caso{color:var(--on-surface);margin-bottom:20px}
+.antes .dato{border-top:0;padding-top:0}
+.antes .cifra{font-size:clamp(2rem,4vw,2.6rem)}
+.antes .dato>p:last-child{max-width:46ch}
+.cierre .piloto-nota{margin-top:16px;color:var(--on-bg)}
+@media (max-width:1100px){.fnf{grid-template-columns:1fr}}
 .necesitamos{margin-top:48px;max-width:760px}
 @media (max-width:640px){
   .hero{padding-block:44px 40px}
@@ -276,13 +289,29 @@ main.seccionada{overflow-x:clip}
 
   <section id="pruebas" class="prueba"><div class="wrap">
     <p class="label"><span class="n">07</span> / Prueba</p>
-    <h2>El mismo circuito, ya en producción.</h2>
-    <div class="grid3" style="margin-top:28px;align-items:start">
-      <a class="card" href="https://fnfanalytics.com/" target="_blank" rel="noopener"><img class="logo" src="images/productos/fnf.png" alt="" width="40" height="40" loading="lazy"><h3>Food &amp; Farm Analytics ↗</h3><p>Un producto del fundador de Raiatech. El agricultor dicta lo que ha hecho en el campo y la IA lo convierte en una operación del cuaderno, validada contra el registro oficial de productos. No se guarda nada hasta que él lo confirma. Es el circuito de Raiatech aplicado al campo: entrada suelta, comprobación contra un modelo, aprobación humana y registro.</p><p>Premio Emilio Botín 2020 · ceiA3 y Santander Universidades.</p><p class="pie">Abrir Food &amp; Farm Analytics ↗</p></a>
-      <div class="dato"><p class="caso">Infraestructura que no se puede caer</p><div class="cifra">99,97 %</div><p>de disponibilidad en una plataforma de automatización con unas 3.000 tareas al día, en una farmacéutica global (2022-2025).</p></div>
-      <div class="dato"><p class="caso">IA en operaciones reales</p><div class="cifra">−90 %</div><p>de tiempo al asignar incidentes, con un clasificador propio sobre ServiceNow, en la misma empresa.</p></div>
+    <h2>Un caso en producción. Y años de oficio en una farmacéutica global.</h2>
+    <div class="fnf">
+      <div class="fnf-txt">
+        <img class="fnf-logo" src="images/productos/fnf.png" alt="" width="40" height="40" loading="lazy">
+        <h3>Food &amp; Farm Analytics</h3>
+        <p>Un producto del fundador de Raiatech: el circuito de Raiatech aplicado al campo. El agricultor dicta lo que ha hecho y no se guarda nada hasta que él lo confirma.</p>
+        <p><a href="https://fnfanalytics.com/" target="_blank" rel="noopener">Abrir Food &amp; Farm Analytics ↗</a></p>
+        <p class="premio">Premio Emilio Botín 2020 · ceiA3 y Santander Universidades</p>
+      </div>
+      <ol class="pasos tira grid4" aria-label="El circuito en Food &amp; Farm Analytics">
+        <li><p>Nota de voz</p></li>
+        <li><p>Comprobación contra el registro oficial de productos</p></li>
+        <li><p>El agricultor confirma</p></li>
+        <li><p>Queda en el cuaderno</p></li>
+      </ol>
     </div>
-    <p class="nota">Estamos eligiendo las primeras empresas piloto.</p>
+    <div class="antes">
+      <p class="caso">Antes de Raiatech · el trabajo del fundador como SRE</p>
+      <div class="grid2 cols">
+        <div class="dato"><p class="caso">Infraestructura que no se puede caer</p><div class="cifra">99,97 %</div><p>de disponibilidad en una plataforma de automatización con unas 3.000 tareas al día, en una farmacéutica global (2022-2025).</p></div>
+        <div class="dato"><p class="caso">IA en operaciones reales</p><div class="cifra">−90 %</div><p>de tiempo al asignar incidentes, con un clasificador propio sobre ServiceNow, en la misma empresa.</p></div>
+      </div>
+    </div>
   </div></section>
 
   <section id="empezar"><div class="wrap">
@@ -330,7 +359,7 @@ main.seccionada{overflow-x:clip}
   </div></section>
 
   <section id="contacto"><div class="wrap"><div class="cierre">
-    <div><p class="label"><span class="n">11</span> / Contacto</p><h2>¿Qué trabajo de oficina se repite cada semana en tu empresa?</h2><p>Cuéntanoslo en dos líneas: a qué os dedicáis, cuántos sois y qué tarea se come más horas. Te contestamos en 48 horas con un sí, un no o una pregunta.</p></div>
+    <div><p class="label"><span class="n">11</span> / Contacto</p><h2>¿Qué trabajo de oficina se repite cada semana en tu empresa?</h2><p>Cuéntanoslo en dos líneas: a qué os dedicáis, cuántos sois y qué tarea se come más horas. Te contestamos en 48 horas con un sí, un no o una pregunta.</p><p class="piloto-nota">Estamos eligiendo las primeras empresas piloto.</p></div>
     <form class="formulario" id="piloto" novalidate>
       <label>Nombre<input name="nombre" autocomplete="name" required></label>
       <label>Empresa<input name="empresa" autocomplete="organization"></label>

@@ -50,8 +50,12 @@ main.seccionada{overflow-x:clip}
 .tareas .fase{align-self:flex-start}
 .leyenda{margin:0 0 32px;display:grid;gap:6px;font-size:.86rem;color:var(--on-surface)}
 .leyenda div{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
-.aparte{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--line);max-width:62ch}
-.aparte b{font-family:var(--display);font-weight:500;font-size:1.2rem;display:block;margin-bottom:4px}
+.coste{font-family:var(--display);font-size:clamp(1.15rem,2vw,1.35rem);line-height:1.4;letter-spacing:-.01em;color:var(--on-bg);margin:0 0 40px;max-width:40em}
+.coste span{display:block}
+.coste span+span{margin-top:10px}
+.aparte{margin:48px 0 0;padding-top:18px;border-top:1px solid var(--line);max-width:62ch}
+.aparte p{margin:0 0 16px;color:var(--on-bg)}
+.aparte b{font-family:var(--display);font-weight:500;font-size:clamp(1.3rem,2.4vw,1.6rem);letter-spacing:-.01em;display:block;color:var(--acento)}
 .comparar{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:40px}
 .comparar th,.comparar td{text-align:left;padding:12px 14px 12px 0;border-top:1px solid var(--line);vertical-align:top}
 .comparar thead th{font:500 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--on-surface);border-top:0}
@@ -166,14 +170,15 @@ main.seccionada{overflow-x:clip}
 
   <section id="problema"><div class="wrap">
     <p class="label"><span class="n">01</span> / El problema</p>
-    <h2>La IA ya sabe leer una factura. Tu empresa todavía no se fía de ella.</h2>
-    <p class="intro">Las pymes hacen el mismo trabajo cada semana, a mano: pasar facturas al programa, repartir el correo, montar el informe del lunes, perseguir un pago. Un modelo de IA puede hacerlo. Hay tres cosas que lo impiden.</p>
+    <h2>La IA ya sabe leer una factura. Lo que no sabe tu empresa es si te están cobrando de más.</h2>
+    <p class="intro">Cada semana alguien en tu empresa pasa facturas al programa, reparte el correo y persigue pagos. Crees que te falta una IA mejor. Te falta poder fiarte de la que ya existe.</p>
+    <p class="coste"><span>Una factura mal pasada no falla el día que entra. Falla al cerrar el mes, cuando ya hay que buscarla.</span> <span>Y cuando la persona que sabe cómo se hace se va de vacaciones, el trabajo se para.</span></p>
     <div class="grid3 cols">
       <div class="col"><h3>No hay equipo técnico</h3><p>Una empresa de treinta personas no tiene a nadie que diseñe, pruebe y vigile un agente, así que cada cambio depende de un proveedor externo.</p></div>
       <div class="col"><h3>Las automatizaciones sueltas se rompen</h3><p>Cada flujo se monta desde cero, con lo justo para que funcione. Cuando cambia un formato, falla sin avisar y nadie se entera hasta fin de mes.</p></div>
       <div class="col"><h3>Nadie sabe qué hizo la IA</h3><p>Si no queda escrito qué entró, qué se decidió y quién lo aprobó, nadie firma lo que una máquina ha escrito en la contabilidad.</p></div>
     </div>
-    <div class="aparte"><b>A estas empresas les falta una base sobre la que puedan fiarse de la IA. Raiatech es esa base.</b></div>
+    <div class="aparte"><p>Las empresas que ya usan IA en serio no automatizan tareas sueltas. Primero modelan cómo funciona la empresa, y luego dejan que los agentes trabajen dentro de ese modelo, con una persona que aprueba y todo por escrito.</p><b>Raiatech es esa base.</b></div>
   </div></section>
 
   <section id="como"><div class="wrap">

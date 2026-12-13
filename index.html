@@ -22,7 +22,7 @@
 .fondo{position:absolute;inset:0 0 auto;height:min(940px,100vh + 120px);overflow:hidden;pointer-events:none;z-index:0}
 .fondo::before{content:'';position:absolute;left:50%;top:0;width:max(100%,1200px);aspect-ratio:1672/941;transform:translateX(-50%);background:url(images/fondo/puerto-roque-1672.webp) center top/100% auto no-repeat;-webkit-mask-image:linear-gradient(#000 45%,rgba(0,0,0,.8) 62%,rgba(0,0,0,.35) 80%,transparent);mask-image:linear-gradient(#000 45%,rgba(0,0,0,.8) 62%,rgba(0,0,0,.35) 80%,transparent)}
 :root[data-theme=dark] .fondo::before{opacity:.2}
-/* Hasta 860 px el texto ocupa todo el ancho: la foto se ancla al final del bloque de texto (no a la página), así la cresta cae siempre justo bajo el subtítulo y la peña se ve detrás de botones y nota, mida lo que mida el titular. Hasta 640 px, un recorte centrado en la peña (puerto-roque-movil, 600×531); de 641 a 860, la foto entera. */
+/* Hasta 860 px el texto ocupa todo el ancho: la foto se ancla al final del bloque de texto (no a la página), así la cresta cae siempre justo bajo el subtítulo y la peña se ve detrás de los botones, mida lo que mida el titular. Hasta 640 px, un recorte centrado en la peña (puerto-roque-movil, 600×531); de 641 a 860, la foto entera. */
 @media (max-width:860px){.fondo{display:none}
   .hero-txt::before{content:'';position:absolute;z-index:-1;pointer-events:none;left:-24px;right:-24px;bottom:-56px;aspect-ratio:1672/941;background:url(images/fondo/puerto-roque-1672.webp) 50% 100%/cover no-repeat;opacity:.8;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 80%,transparent)}
   :root[data-theme=dark] .hero-txt::before{opacity:.3}}
@@ -30,11 +30,9 @@
 main.seccionada{overflow-x:clip}
 .hero{padding-block:72px 56px;scroll-margin-top:72px}
 .hero-txt{max-width:780px;position:relative}
-/* Velo del hero: solo detrás de antetítulo, titular y subtítulo (.hero-tit) y de la nota, de izquierda (opaco lo justo para AA) a derecha (transparente). Los botones no lo necesitan (texto de 12:1 o botón opaco): entre ellos y a la derecha se ve la peña. */
-.hero-tit,.hero .nota{position:relative}
-.hero .nota{width:fit-content}
-.hero-tit::before,.hero .nota::before{content:'';position:absolute;inset:-40px -160px -64px -100vw;z-index:-1;pointer-events:none;background:linear-gradient(to right,color-mix(in srgb,var(--bg) 88%,transparent) calc(100% - 240px),transparent);-webkit-mask-image:linear-gradient(transparent,#000 40px,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(transparent,#000 40px,#000 calc(100% - 64px),transparent)}
-.hero .nota::before{inset:-22px -120px -22px -100vw;background:linear-gradient(to right,color-mix(in srgb,var(--bg) 86%,transparent) calc(100% - 140px),transparent);-webkit-mask-image:linear-gradient(transparent,#000 20px,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(transparent,#000 20px,#000 calc(100% - 20px),transparent)}
+/* Velo del hero: solo detrás de antetítulo, titular y subtítulo (.hero-tit), de izquierda (opaco lo justo para AA) a derecha (transparente). Los botones no lo necesitan (texto de 12:1 o botón opaco): entre ellos y a la derecha se ve la peña. */
+.hero-tit{position:relative}
+.hero-tit::before{content:'';position:absolute;inset:-40px -160px -64px -100vw;z-index:-1;pointer-events:none;background:linear-gradient(to right,color-mix(in srgb,var(--bg) 88%,transparent) calc(100% - 240px),transparent);-webkit-mask-image:linear-gradient(transparent,#000 40px,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(transparent,#000 40px,#000 calc(100% - 64px),transparent)}
 @media (max-width:860px){.hero-tit::before{inset:-36px -24px -36px;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(transparent,#000 36px,#000 calc(100% - 36px),transparent)}}
 .hero h1{font-size:clamp(2.2rem,5.6vw,3.9rem);margin:14px 0 22px}
 .hero h1 span{display:block}
@@ -54,7 +52,6 @@ main.seccionada{overflow-x:clip}
 .leyenda div{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
 .aparte{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--line);max-width:62ch}
 .aparte b{font-family:var(--display);font-weight:500;font-size:1.2rem;display:block;margin-bottom:4px}
-.aparte p{margin:0;color:var(--on-surface)}
 .comparar{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:40px}
 .comparar th,.comparar td{text-align:left;padding:12px 14px 12px 0;border-top:1px solid var(--line);vertical-align:top}
 .comparar thead th{font:500 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--on-surface);border-top:0}
@@ -94,7 +91,6 @@ main.seccionada{overflow-x:clip}
         <p class="entradilla">Modelamos tu empresa, te decimos dónde compensa la IA y en qué orden, y ponemos agentes a hacer el trabajo.</p>
       </div>
       <div class="ctas"><a class="btn" href="#contacto">Solicita un piloto</a><a class="btn sec" href="#como">Ver cómo funciona →</a></div>
-      <p class="nota">Primeros pilotos abiertos.</p>
     </div>
 
     <figure class="demo" id="demo" data-paso="4" aria-label="Ejemplo ilustrativo del producto: un agente propone registrar una factura y una persona la aprueba">
@@ -233,7 +229,6 @@ main.seccionada{overflow-x:clip}
       <li class="col"><span class="fase luego" title="Diseñada sobre la misma base. Todavía no está construida.">Próximamente</span><h3>Cruzar fuentes y avisar</h3><p>Si la factura no cuadra con el albarán o con el pedido, te avisa antes de pagarla, sin parar el trabajo.</p></li>
       <li class="col"><span class="fase luego" title="Diseñada sobre la misma base. Todavía no está construida.">Próximamente</span><h3>Generar documentos</h3><p>Presupuestos y ofertas con tus datos y tus plantillas. Una persona los revisa antes de que salgan.</p></li>
     </ul>
-    <div class="aparte"><b>Los agentes no hablan con tus clientes.</b><p>Raiatech trabaja de puertas adentro. Con tus clientes habla tu gente.</p></div>
   </div></section>
 
   <section id="seguridad"><div class="wrap">
@@ -328,7 +323,6 @@ main.seccionada{overflow-x:clip}
       <details><summary>¿Qué modelo de IA usáis?</summary><p>En cada tarea, el que mejor resuelve el trabajo por coste y calidad, siempre de un proveedor que no entrene con tus datos. Antes de cambiar de modelo, se evalúa.</p></details>
       <details><summary>¿Dónde están mis datos?</summary><p>En servidores de la UE. Firmamos el contrato de encargado del tratamiento.</p></details>
       <details><summary>¿Y si dejo Raiatech?</summary><p>Te llevas tus datos, el modelo de tu empresa en ficheros legibles y la traza de todo lo que se hizo.</p></details>
-      <details><summary>¿Los agentes hablan con mis clientes?</summary><p>No. Raiatech trabaja de puertas adentro.</p></details>
       <details><summary>¿Cuánto cuesta?</summary><p>El diagnóstico y el piloto tienen precio cerrado por escrito antes de empezar. Después, una cuota mensual sin permanencia.</p></details>
       <details><summary>¿Por qué empezar por una sola tarea?</summary><p>Porque así se puede medir. Si una tarea no mueve un número de tu negocio, no merece un piloto.</p></details>
       <details><summary>¿Hacéis también trabajo técnico a medida?</summary><p>Sí: auditorías técnicas, ingeniería por jornadas y formación. <a href="servicios">Ver servicios →</a></p></details>

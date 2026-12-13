@@ -74,6 +74,17 @@ h2{font-family:var(--display);font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1
 .inf-fallos .estado{flex:none;width:108px;text-align:center}
 .inf-pie{margin:0;font-weight:600;color:var(--acento)}
 @media (max-width:480px){.inf-fallos li{flex-direction:column;align-items:flex-start;gap:4px}.inf-fallos .estado{width:auto}.inf-nota{font-size:2.8rem}}
+.ficha{align-self:end;justify-self:end;width:100%;max-width:400px;display:flex;flex-direction:column;gap:14px;padding:20px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--surface) 78%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-decoration:none;color:inherit;box-shadow:0 24px 50px -30px rgba(0,0,0,.45);transition:border-color .15s}
+.ficha:hover{border-color:var(--acento)}
+.ficha .label{margin:0}
+.ficha .inf-nota{margin:0;font-size:2.6rem}
+.ficha .inf-fallos{font-size:.86rem}
+.ficha .estado{width:96px}
+.inf-bloque{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:48px;align-items:center;margin-top:56px;border-top:1px solid var(--line);padding-top:32px}
+.inf-bloque h3{margin:0 0 10px;font-family:var(--display);font-size:1.5rem;font-weight:500;letter-spacing:-.01em}
+.inf-bloque>div>p:not(.caso){color:var(--on-surface);margin:0 0 12px}
+.inf-bloque p a{color:var(--acento)}
+@media (max-width:980px){.ficha{justify-self:start;max-width:none}.inf-bloque{grid-template-columns:1fr;gap:28px}}
 .quien{display:flex;align-items:center;gap:12px;margin-bottom:6px}
 .quien img{width:52px;height:52px;border-radius:50%;object-fit:cover;background:var(--surface-2)}
 .quien b{display:block;font-size:.95rem;line-height:1.3}
@@ -135,16 +146,9 @@ h2{font-family:var(--display);font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1
       <ul class="cifras-hero"><li><b>99,97&nbsp;%</b> disponibilidad en producción</li><li><b>−90&nbsp;%</b> tiempo al asignar incidentes</li><li><b>48&nbsp;h</b> para contestarte, yo</li></ul>
       <p class="nota">¿Ya sabes qué quieres construir? <a href="#servicios">Entro en tu equipo por jornadas</a> o formo a tu equipo.</p>
     </div>
-    <a class="informe" href="auditoria-ejemplo.html">
-      <div class="inf-top"><p class="label">Informe real · fnfanalytics.com</p><p class="inf-nota">9,5<small>/10</small></p><p class="inf-sub">La web de Food &amp; Farm Analytics, uno de mis productos, medida con mi método v1: Lighthouse, Mozilla Observatory, LSSI y RGPD.</p></div>
-      <div class="score inf-areas">
-        <div>Desempeño<i style="--p:95%"></i><b>9,5</b></div>
-        <div>Accesibilidad<i style="--p:100%"></i><b>10</b></div>
-        <div>Seguridad<i style="--p:100%"></i><b>10</b></div>
-        <div>Visibilidad en buscadores<i style="--p:100%"></i><b>10</b></div>
-        <div>Buenas prácticas<i style="--p:100%"></i><b>10</b></div>
-        <div>Cumplimiento legal<i style="--p:75%"></i><b>7,5</b></div>
-      </div>
+    <a class="ficha" href="auditoria-ejemplo.html">
+      <p class="label">Informe real · fnfanalytics.com</p>
+      <p class="inf-nota">9,5<small>/10</small></p>
       <ul class="inf-fallos">
         <li><span class="estado bien">Arreglado</span>Toda la web iba en un solo archivo de 319 KB</li>
         <li><span class="estado bien">Arreglado</span>Ninguna cabecera de seguridad; hoy, A+ en Mozilla</li>
@@ -269,6 +273,25 @@ h2{font-family:var(--display);font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1
       <div class="dato"><p class="caso">Farmacéutica global · SRE</p><div class="cifra">99,97 %</div><p>de disponibilidad en una plataforma de automatización con unas 3.000 tareas al día.</p></div>
       <div class="dato"><p class="caso">Farmacéutica global · IA para operaciones</p><div class="cifra">−90 %</div><p>de tiempo para asignar incidentes: un clasificador propio sobre ServiceNow manda cada incidente al equipo que debe resolverlo.</p></div>
       <div class="dato"><p class="caso">Raiatech · auditoría web</p><div class="cifra">72 → 99</div><p>en el rendimiento móvil de Lighthouse de <a href="auditoria-ejemplo.html">la web de Food &amp; Farm Analytics</a>: la primera versión frente a la de hoy. Hoy saca un 9,5 sobre 10 con <a href="metodo">mi método</a>.</p></div>
+    </div>
+    <div class="inf-bloque">
+      <div><p class="caso">Raiatech · informe de auditoría</p><h3>Así es un informe</h3><p>La web de Food &amp; Farm Analytics, uno de mis productos, medida con <a href="metodo">mi método v1</a>: Lighthouse, Mozilla Observatory, LSSI y RGPD. Una nota por área y cada fallo con su prueba.</p><p><a href="auditoria-ejemplo.html">Ver el informe completo →</a></p></div>
+      <a class="informe" href="auditoria-ejemplo.html">
+        <div class="inf-top"><p class="label">Informe real · fnfanalytics.com</p><p class="inf-nota">9,5<small>/10</small></p></div>
+        <div class="score inf-areas">
+          <div>Desempeño<i style="--p:95%"></i><b>9,5</b></div>
+          <div>Accesibilidad<i style="--p:100%"></i><b>10</b></div>
+          <div>Seguridad<i style="--p:100%"></i><b>10</b></div>
+          <div>Visibilidad en buscadores<i style="--p:100%"></i><b>10</b></div>
+          <div>Buenas prácticas<i style="--p:100%"></i><b>10</b></div>
+          <div>Cumplimiento legal<i style="--p:75%"></i><b>7,5</b></div>
+        </div>
+        <ul class="inf-fallos">
+          <li><span class="estado bien">Arreglado</span>Toda la web iba en un solo archivo de 319 KB</li>
+          <li><span class="estado bien">Arreglado</span>Ninguna cabecera de seguridad; hoy, A+ en Mozilla</li>
+          <li><span class="estado malo">Falla</span>El aviso legal no da NIF ni domicilio</li>
+        </ul>
+            </a>
     </div>
     <h2 style="font-size:1.25rem;margin:40px 0 16px">Y mis propios productos en producción</h2>
     <div class="grid4">

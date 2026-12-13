@@ -23,12 +23,16 @@
 .fondo::before{content:'';position:absolute;left:50%;top:0;width:max(100%,1200px);aspect-ratio:1672/941;transform:translateX(-50%);background:url(images/fondo/puerto-roque-1672.webp) center top/100% auto no-repeat;-webkit-mask-image:linear-gradient(#000 45%,rgba(0,0,0,.8) 62%,rgba(0,0,0,.35) 80%,transparent);mask-image:linear-gradient(#000 45%,rgba(0,0,0,.8) 62%,rgba(0,0,0,.35) 80%,transparent)}
 :root[data-theme=dark] .fondo::before{opacity:.2}
 @media (max-width:640px){.fondo::before{width:900px;left:auto;right:-160px;transform:none;background-image:url(images/fondo/puerto-roque-900.webp);opacity:.6}:root[data-theme=dark] .fondo::before{opacity:.16}}
+main.seccionada{overflow-x:clip}
 .hero{padding-block:72px 56px;scroll-margin-top:72px}
-.hero-txt{max-width:780px}
+.hero-txt{max-width:780px;position:relative}
+/* Velo bajo el texto del hero: la foto tiene roca oscura (claro) y zonas claras (oscuro) detrás del texto; un fundido del fondo bajo el bloque deja subtítulo, etiqueta y titular por encima de 4,5:1 sin tocar la composición. */
+.hero-txt::before{content:'';position:absolute;inset:-40px -220px -40px -72px;z-index:-1;pointer-events:none;background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 72px,#000 calc(100% - 220px),transparent),linear-gradient(transparent,#000 40px,#000 calc(100% - 40px),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 72px,#000 calc(100% - 220px),transparent),linear-gradient(transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-composite:intersect}
 .hero h1{font-size:clamp(2.2rem,5.6vw,3.9rem);margin:14px 0 22px}
 .hero h1 span{display:block}
 .hero h1 span+span{color:var(--acento)}
 .hero .demo{margin-top:48px}
+@media (min-width:1260px){.hero .demo{margin-inline:calc((100% - 1180px)/2)}}
 .modelo-ej{display:grid;gap:0;margin:0}
 .modelo-ej>div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:.9rem}
 .modelo-ej>div:first-child{border-top:0;padding-top:0}
@@ -83,60 +87,59 @@
       <p class="nota">Primeros pilotos abiertos.</p>
     </div>
 
-    <figure class="demo" id="demo" aria-label="Ejemplo ilustrativo del producto: un agente propone registrar una factura y una persona la aprueba">
-      <div class="panel p-grafo">
-        <p class="label">Modelo de la empresa</p>
-        <svg class="dibujo grafo" viewBox="0 0 300 186" role="img" aria-label="Grafo del modelo: Proveedor, Pedido, Albarán, Factura, Cliente y Pago. Un albarán entrega un pedido, una factura corresponde a un pedido y un pago paga una factura.">
-          <path class="t fino" d="M104 22 H196"/>
-          <path class="t" d="M104 88 L196 36"/>
-          <text class="rel" x="140" y="54" text-anchor="middle">entrega</text>
-          <path class="t" d="M214 82 V36"/>
-          <text class="rel" x="220" y="63">corresponde a</text>
-          <path class="t" d="M214 156 V110"/>
-          <text class="rel" x="220" y="137">paga</text>
-          <path class="t fino" d="M56 156 V110"/>
-          <g class="nodo"><rect x="8" y="8" width="96" height="28" rx="6"/><text x="56" y="26" text-anchor="middle">Proveedor</text></g>
-          <g class="nodo"><rect x="196" y="8" width="96" height="28" rx="6"/><text x="244" y="26" text-anchor="middle">Pedido</text></g>
-          <g class="nodo"><rect x="8" y="82" width="96" height="28" rx="6"/><text x="56" y="100" text-anchor="middle">Albarán</text></g>
-          <g class="nodo ac" id="nodo-factura"><rect x="196" y="82" width="96" height="28" rx="6"/><text x="244" y="100" text-anchor="middle">Factura</text></g>
-          <g class="nodo"><rect x="8" y="156" width="96" height="28" rx="6"/><text x="56" y="174" text-anchor="middle">Cliente</text></g>
-          <g class="nodo"><rect x="196" y="156" width="96" height="28" rx="6"/><text x="244" y="174" text-anchor="middle">Pago</text></g>
-        </svg>
-        <p class="permiso"><b>Factura · Registrar</b><br>propone: agente · aprueba: Administración</p>
-      </div>
-
-      <div class="panel p-agente agente">
-        <div class="agente-cab"><b>Agente de facturas · versión 4</b><span class="estado" id="demo-estado">Esperando aprobación</span></div>
-        <h3>Registrar factura de proveedor</h3>
-        <dl class="campos">
-          <dt>Proveedor</dt><dd>Proveedor Ejemplo S.L.</dd>
-          <dt>Número</dt><dd>F-2026/0412</dd>
-          <dt>Fecha</dt><dd>9-dic-2026</dd>
-          <dt>Base</dt><dd>1.240,00 €</dd>
-          <dt>IVA 21 %</dt><dd>260,40 €</dd>
-          <dt>Total</dt><dd>1.500,40 €</dd>
-          <dt>Pedido</dt><dd>PED-0318</dd>
-        </dl>
-        <ul class="checks" aria-label="Comprobaciones contra el modelo">
-          <li>El proveedor existe en el modelo</li>
-          <li>Tiene un pedido abierto con el mismo importe</li>
-          <li>No está registrada ya</li>
-          <li class="aviso">Un precio unitario difiere del pedido: revisar</li>
-        </ul>
-        <div class="decide" aria-label="Decisión de la persona"><span class="si" id="demo-aprobar">Aprobar</span><span>Corregir</span><span>Rechazar</span></div>
-      </div>
-
-      <div class="panel p-traza">
-        <p class="label">Traza</p>
-        <ol class="traza" id="demo-traza">
-          <li class="hecho"><time>09:12</time><details><summary>Recibida por correo</summary><p>PDF adjunto en el buzón de facturas.</p></details></li>
-          <li class="hecho"><time>09:12</time><details><summary>Leída</summary><p>Siete campos sacados del PDF.</p></details></li>
-          <li class="hecho"><time>09:12</time><details><summary>Comprobada contra el modelo</summary><p>Tres comprobaciones bien y un aviso.</p></details></li>
-          <li class="hecho"><time>09:13</time><details><summary>Propuesta</summary><p>Acción del modelo: registrar factura de proveedor.</p></details></li>
-          <li class="espera"><time>09:41</time><details><summary>Aprobada por Administración</summary><p>Revisó el precio que no cuadraba y aprobó.</p></details></li>
-          <li class="espera"><time>09:41</time><details><summary>Escrita</summary><p>Registro creado en el programa de contabilidad.</p></details></li>
-          <li class="espera"><time>09:42</time><details><summary>Verificada</summary><p>El registro existe y los importes cuadran.</p></details></li>
-        </ol>
+    <figure class="demo" id="demo" data-paso="4" aria-label="Ejemplo ilustrativo del producto: un agente propone registrar una factura y una persona la aprueba">
+      <div class="app">
+        <div class="app-barra"><span class="ws" aria-hidden="true">DE</span><span class="ruta"><b>Distribuciones Ejemplo</b><i>/</i>Modelo</span><span class="iniciales" title="M. Ruiz · Administración">MR</span></div>
+        <div class="app-cuerpo">
+          <div class="p-grafo">
+            <p class="p-cab">Modelo de la empresa <span>6 tipos · 5 relaciones</span></p>
+            <div class="lienzo">
+              <svg class="grafo" viewBox="0 0 360 372" role="img" aria-label="Grafo del modelo: Cliente, Proveedor, Albarán, Pedido, Pago y Factura. Un proveedor sirve un pedido, un albarán entrega un pedido, una factura corresponde a un pedido, un pago paga una factura y un cliente recibe un albarán. Resaltado, el camino de Proveedor a Pedido y a Factura."><path class="arista" d="M72 66 C72 105, 90 105, 90 144"/><path class="arista" d="M284 62 C284 96, 282 92, 282 124"/><path class="camino on" data-desde="2" pathLength="1" d="M284 62 C284 96, 282 92, 282 124"/><path class="arista" d="M156 166 C188 166, 184 146, 216 146"/><path class="arista" d="M282 168 C282 204, 284 204, 284 240"/><path class="camino on" data-desde="3" pathLength="1" d="M282 168 C282 204, 284 204, 284 240"/><path class="arista" d="M138 258 C178 258, 178 262, 218 262"/><g class="etq"><rect x="61" y="97" width="40" height="16" rx="8"/><text x="81" y="108.3">recibe</text></g><g class="etq on" data-desde="2"><rect x="266" y="86" width="34" height="16" rx="8"/><text x="283" y="97.3">sirve</text></g><g class="etq"><rect x="163" y="148" width="46" height="16" rx="8"/><text x="186" y="159.3">entrega</text></g><g class="etq on" data-desde="3"><rect x="246" y="196" width="74" height="16" rx="8"/><text x="283" y="207.3">corresponde a</text></g><g class="etq"><rect x="163" y="252" width="30" height="16" rx="8"/><text x="178" y="263.3">paga</text></g><g class="nodo"><rect x="6" y="22" width="132" height="44" rx="10"/><rect class="tesela" x="14" y="31" width="26" height="26" rx="7"/><g transform="translate(20 37)"><path class="ico" d="M7 6.8a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2ZM2 13c0-3 2.2-5 5-5s5 2 5 5"/></g><text class="nom" x="48" y="42">Cliente</text><text class="n" x="48" y="56">312</text></g><g class="nodo on" data-desde="1"><rect x="218" y="18" width="132" height="44" rx="10"/><rect class="pulso" x="218" y="18" width="132" height="44" rx="10"/><rect class="tesela" x="226" y="27" width="26" height="26" rx="7"/><g transform="translate(232 33)"><path class="ico" d="M1.5 13V6.5l3.5 2.2V6.5l3.5 2.2V2h4v11ZM1 13h12"/></g><text class="nom" x="260" y="38">Proveedor</text><text class="n" x="260" y="52">86</text></g><g class="nodo"><rect x="24" y="144" width="132" height="44" rx="10"/><rect class="tesela" x="32" y="153" width="26" height="26" rx="7"/><g transform="translate(38 159)"><path class="ico" d="M1.5 4.3 7 1.6l5.5 2.7v5.9L7 12.9l-5.5-2.7ZM1.5 4.3 7 7l5.5-2.7M7 7v5.9"/></g><text class="nom" x="66" y="164">Albarán</text><text class="n" x="66" y="178">2.906</text></g><g class="nodo on" data-desde="2"><rect x="216" y="124" width="132" height="44" rx="10"/><rect class="pulso" x="216" y="124" width="132" height="44" rx="10"/><rect class="tesela" x="224" y="133" width="26" height="26" rx="7"/><g transform="translate(230 139)"><path class="ico" d="M4.5 2H3v11h8V2H9.5M4.5 1h5v2.4h-5ZM5 7h4M5 9.8h4"/></g><text class="nom" x="258" y="144">Pedido</text><text class="n" x="258" y="158">1.402</text></g><g class="nodo"><rect x="6" y="236" width="132" height="44" rx="10"/><rect class="tesela" x="14" y="245" width="26" height="26" rx="7"/><g transform="translate(20 251)"><path class="ico" d="M1 3.2h12v8.3H1ZM1 6h12M3.2 9h2.6"/></g><text class="nom" x="48" y="256">Pago</text><text class="n" x="48" y="270">1.190</text></g><g class="nodo on" data-desde="3"><rect x="218" y="240" width="132" height="44" rx="10"/><rect class="pulso" x="218" y="240" width="132" height="44" rx="10"/><rect class="tesela" x="226" y="249" width="26" height="26" rx="7"/><g transform="translate(232 255)"><path class="ico" d="M2.5 1h5.8l3.2 3.2V13h-9ZM8.3 1v3.2h3.2M4.8 7.3h4.4M4.8 9.9h3"/></g><text class="nom" x="260" y="260">Factura</text><text class="n" x="260" y="274">1.284</text></g></svg>
+              <p class="permiso on" data-desde="3"><code>Factura · Registrar</code><span>propone <b>agente</b></span><span>aprueba <b>Administración</b></span></p>
+            </div>
+          </div>
+          <div class="p-agente">
+            <p class="p-cab">Propuesta <span class="on" data-desde="0" data-hasta="5">1 por aprobar</span><span data-desde="5">Nada pendiente</span></p>
+            <div class="agente on" data-desde="4">
+              <div class="agente-cab"><span class="avatar" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2.5 1h5.8l3.2 3.2V13h-9ZM8.3 1v3.2h3.2M4.8 7.3h4.4M4.8 9.9h3"/></svg></span><div><b>Agente de facturas</b><span class="ver">versión 4</span></div><span class="estado suave toca" id="demo-estado">Esperando aprobación</span></div>
+              <h3>Registrar factura de proveedor</h3>
+              <p class="de">Recibida por correo · 09:12</p>
+              <dl class="campos">
+                <div><dt>Proveedor</dt><dd>Proveedor Ejemplo S.L.</dd></div>
+                <div><dt>Número</dt><dd><code>F-2026/0412</code></dd></div>
+                <div><dt>Fecha</dt><dd>9-dic-2026</dd></div>
+                <div><dt>Pedido</dt><dd><code>PED-0318</code></dd></div>
+              </dl>
+              <dl class="importes">
+                <div><dt>Base</dt><dd>1.240,00 €</dd></div>
+                <div><dt>IVA 21 %</dt><dd>260,40 €</dd></div>
+                <div class="total"><dt>Total</dt><dd>1.500,40 €</dd></div>
+              </dl>
+              <ul class="checks" aria-label="Comprobaciones contra el modelo">
+                <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.3 5 8.6l4.5-5"/></svg></span><span>El proveedor existe en el modelo</span></li>
+                <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.3 5 8.6l4.5-5"/></svg></span><span>Tiene un pedido abierto: <code>PED-0318</code></span></li>
+                <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.3 5 8.6l4.5-5"/></svg></span><span>No está registrada ya</span></li>
+                <li class="aviso"><span class="ico" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 2.8v3.6M6 8.9v.1"/></svg></span><span>Precio unitario distinto del pedido: revisar<span class="diff">Línea 2 · pedido <s>12,40 €</s> → factura <b>12,90 €</b></span></span></li>
+              </ul>
+              <div class="decision">
+                <div class="decide on" data-desde="0" data-hasta="5" aria-label="Decisión de la persona"><span class="si" id="demo-aprobar">Aprobar</span><span>Corregir</span><span class="ter">Rechazar</span></div>
+                <p class="firmado" data-desde="5"><span class="iniciales">MR</span><span>Aprobada por <b>M. Ruiz</b> · Administración</span></p>
+              </div>
+            </div>
+          </div>
+          <div class="p-traza">
+            <p class="p-cab">Traza <code>F-2026/0412</code></p>
+            <ol class="traza" id="demo-traza">
+              <li class="hecho"><span class="t"><time>09:12</time></span><details><summary><span>Recibida por correo</span></summary><p>PDF de una página en el buzón de facturas.</p></details></li>
+              <li class="hecho"><span class="t"><time>09:12</time></span><details><summary><span>Leída</span></summary><p>Siete campos sacados del PDF: proveedor, número, fecha, base, IVA, total y pedido.</p></details></li>
+              <li class="hecho"><span class="t"><time>09:12</time></span><details><summary><span>Comprobada contra el modelo</span></summary><p>Tres comprobaciones bien y un aviso: el precio de la línea 2.</p></details></li>
+              <li class="hecho actual"><span class="t"><time>09:13</time></span><details><summary><span>Propuesta</span></summary><p>Acción del modelo: Factura · Registrar. Espera a Administración.</p></details></li>
+              <li class="espera"><span class="t"><time>09:41</time></span><details><summary><span>Aprobada <span class="iniciales" title="M. Ruiz · Administración">MR</span></span><span class="dura" title="Tiempo hasta la aprobación">28 min</span></summary><p>M. Ruiz revisó el precio de la línea 2 con el pedido y aprobó.</p></details></li>
+              <li class="espera"><span class="t"><time>09:41</time></span><details><summary><span>Escrita</span></summary><p>Registro creado en el programa de contabilidad.</p></details></li>
+              <li class="espera"><span class="t"><time>09:42</time></span><details><summary><span>Verificada</span></summary><p>El registro existe y los importes cuadran con la factura.</p></details></li>
+            </ol>
+          </div>
+        </div>
       </div>
       <figcaption class="demo-pie"><span class="ilustrativo">Ejemplo ilustrativo · empresa y datos inventados</span></figcaption>
     </figure>

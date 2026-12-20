@@ -2,15 +2,15 @@
    Reglas y uso de cada color: AGENTS.md. Muestra de componentes: patterns.html.
    Tokens: oscuro por defecto, claro con prefers-color-scheme:light;
    data-theme=light|dark en <html> (botón .tema, assets/site.js) manda sobre el sistema. */
-:root{--ocre:#d17a43;--bg:#252722;--surface:#2e302b;--surface-2:#383a34;--electric:#d17a43;--electric-dim:#dc8c5a;--acento:#dc8b58;--bien:#3ddc97;--malo:#ff7a9a;--mejorable:#e3b25f;--on-estado:#252722;--on-electric:#252722;--on-bg:#f2efe7;--on-surface:#d6c4a9;--line:#45463f;--glow:rgba(209,122,67,.35);--tinte:#3e332a;--punto:rgba(214,196,169,.16);--sombra-c:rgba(0,0,0,.35);--sombra-s:0 1px 2px rgba(0,0,0,.25),0 8px 20px -10px rgba(0,0,0,.5);--sombra:0 1px 0 rgba(255,255,255,.03) inset,0 2px 4px rgba(0,0,0,.18),0 30px 70px -30px rgba(0,0,0,.7);--font:'Inter',ui-sans-serif,system-ui,sans-serif;--display:'Space Grotesk','Inter',ui-sans-serif,system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;color-scheme:dark}
-@media (prefers-color-scheme:light){:root:not([data-theme=dark]){--ocre:#a3432b;--bg:#fbfaf6;--surface:#ffffff;--surface-2:#f1ece2;--electric:#a3432b;--electric-dim:#8c3824;--acento:#a3432b;--bien:#00744a;--malo:#b3123a;--mejorable:#8a5a12;--on-estado:#ffffff;--on-electric:#ffffff;--on-bg:#252722;--on-surface:#6b6459;--line:#e8e0d1;--glow:rgba(163,67,43,.25);--tinte:#f6e9e4;--punto:rgba(107,100,89,.2);--sombra-c:rgba(37,39,34,.08);--sombra-s:0 1px 2px rgba(37,39,34,.06),0 8px 20px -12px rgba(37,39,34,.18);--sombra:0 1px 2px rgba(37,39,34,.05),0 12px 24px -12px rgba(37,39,34,.12),0 40px 80px -40px rgba(37,39,34,.28);color-scheme:light}}
-:root[data-theme=light]{--ocre:#a3432b;--bg:#fbfaf6;--surface:#ffffff;--surface-2:#f1ece2;--electric:#a3432b;--electric-dim:#8c3824;--acento:#a3432b;--bien:#00744a;--malo:#b3123a;--mejorable:#8a5a12;--on-estado:#ffffff;--on-electric:#ffffff;--on-bg:#252722;--on-surface:#6b6459;--line:#e8e0d1;--glow:rgba(163,67,43,.25);--tinte:#f6e9e4;--punto:rgba(107,100,89,.2);--sombra-c:rgba(37,39,34,.08);--sombra-s:0 1px 2px rgba(37,39,34,.06),0 8px 20px -12px rgba(37,39,34,.18);--sombra:0 1px 2px rgba(37,39,34,.05),0 12px 24px -12px rgba(37,39,34,.12),0 40px 80px -40px rgba(37,39,34,.28);color-scheme:light}
+:root{--ocre:#d17a43;--bg:#252722;--surface:#2e302b;--surface-2:#383a34;--electric:#d17a43;--electric-dim:#dc8c5a;--acento:#dc8b58;--bien:#3ddc97;--malo:#ff7a9a;--mejorable:#e3b25f;--on-estado:#252722;--on-electric:#252722;--on-bg:#f2efe7;--on-surface:#d6c4a9;--line:#45463f;--glow:rgba(209,122,67,.35);--tinte:#3e332a;--font:'Inter',ui-sans-serif,system-ui,sans-serif;--display:'Space Grotesk','Inter',ui-sans-serif,system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){--ocre:#a3432b;--bg:#fbfaf6;--surface:#ffffff;--surface-2:#f1ece2;--electric:#a3432b;--electric-dim:#8c3824;--acento:#a3432b;--bien:#00744a;--malo:#b3123a;--mejorable:#8a5a12;--on-estado:#ffffff;--on-electric:#ffffff;--on-bg:#252722;--on-surface:#6b6459;--line:#e8e0d1;--glow:rgba(163,67,43,.25);--tinte:#f6e9e4;color-scheme:light}}
+:root[data-theme=light]{--ocre:#a3432b;--bg:#fbfaf6;--surface:#ffffff;--surface-2:#f1ece2;--electric:#a3432b;--electric-dim:#8c3824;--acento:#a3432b;--bien:#00744a;--malo:#b3123a;--mejorable:#8a5a12;--on-estado:#ffffff;--on-electric:#ffffff;--on-bg:#252722;--on-surface:#6b6459;--line:#e8e0d1;--glow:rgba(163,67,43,.25);--tinte:#f6e9e4;color-scheme:light}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--on-bg);font-family:var(--font);line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 /* Un solo contenedor para cabecera, contenido y pie: mismo ancho (--ancho) y mismo margen lateral (--gutter) en cada anchura,
-   así el logo, el texto del hero, la demo y las secciones arrancan en el mismo borde izquierdo. */
+   así el logo, el texto del hero y las secciones arrancan en el mismo borde izquierdo. */
 :root{--ancho:1280px;--gutter:32px}
 @media (min-width:861px) and (max-width:1100px){:root{--gutter:20px}}
 @media (max-width:860px){:root{--gutter:16px}}
@@ -181,147 +181,13 @@ svg.firma path{fill:currentColor;stroke:currentColor;stroke-width:2}
 .fase.pruebas{color:var(--on-bg)}
 .fase.luego{border-style:dashed}
 
-/* Producto (visual de la portada y patterns.html): una ventana de aplicación (.demo) con barra (.app-barra)
-   y tres paneles: lienzo del modelo (.p-grafo: svg.grafo + .permiso), propuesta del agente (.p-agente > .agente)
-   y traza (.p-traza > ol.traza). .ilustrativo es el pie obligatorio en datos inventados.
-   Paso de la animación: portada.js pone data-paso (0-7) y da .on a lo que tiene data-desde ≤ paso < data-hasta.
-   Sin JS o con prefers-reduced-motion, el HTML ya trae el paso 4 (propuesta esperando aprobación). */
+/* Panel con borde, pie de los datos inventados (.ilustrativo) y botón de pausa de una animación (.pausa). */
 .panel{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:14px 16px;min-width:0}
 .panel>.label{margin:0 0 12px;color:var(--on-surface)}
-.demo{margin:0;display:grid;gap:10px;container:demo/inline-size}
-.app{border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--sombra);overflow:hidden;min-width:0}
-.app-barra{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;border-bottom:1px solid var(--line);font-size:.8rem;color:var(--on-surface)}
-.app-barra .ws{display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--on-bg);color:var(--bg);font:700 .62rem/1 var(--font);letter-spacing:.02em}
-.app-barra .ruta{display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.app-barra .ruta b{color:var(--on-bg);font-weight:600}
-.app-barra .ruta i{font-style:normal;opacity:.6}
-.app-barra .iniciales{margin-left:auto}
-.app-cuerpo{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr) minmax(0,.86fr);grid-template-areas:"grafo agente traza"}
-.p-grafo{grid-area:grafo}.p-agente{grid-area:agente}.p-traza{grid-area:traza}
-.app-cuerpo>div{min-width:0;padding:14px 16px 18px}
-.app-cuerpo>div+div{border-left:1px solid var(--line)}
-.p-cab{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 12px;font-size:.78rem;font-weight:600;color:var(--on-bg)}
-.p-cab span{font-weight:400;color:var(--on-surface)}
-.p-cab [data-desde]:not(.on){display:none}
-.p-cab code,.app code{font:400 .72rem var(--mono);color:var(--on-surface)}
-/* Lienzo del modelo: los puntos son del lienzo de la aplicación, no fondo de página.
-   El grafo se ancla arriba, bajo la cabecera del panel, como en el lienzo de un producto: cuando la propuesta
-   hace el panel más alto, el aire queda abajo (debajo del permiso) y no en un hueco encima de Cliente. */
-.p-grafo{display:grid;grid-template-rows:auto 1fr;align-items:start;background:radial-gradient(circle,var(--punto) 1px,transparent 1.4px) 0 0/16px 16px,var(--bg)}
-.lienzo{position:relative;container-type:inline-size;width:100%;max-width:440px;margin:8px auto 0}
-.grafo{display:block;width:100%;height:auto;overflow:visible;font-family:var(--font)}
-.grafo .arista{fill:none;stroke:var(--on-surface);stroke-width:1.1;opacity:.5}
-.grafo .camino{fill:none;stroke:var(--acento);stroke-width:1.8;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .7s cubic-bezier(.4,0,.2,1)}
-.grafo .camino.on{stroke-dashoffset:0}
-.grafo .etq rect{fill:var(--bg);stroke:var(--line)}
-.grafo .etq text{font-size:9.5px;fill:var(--on-surface);text-anchor:middle}
-.grafo .etq.on rect{stroke:var(--acento)}
-.grafo .etq.on text{fill:var(--acento)}
-.grafo .nodo>rect:first-of-type{fill:var(--surface);stroke:var(--line);filter:drop-shadow(0 1px 1.5px var(--sombra-c));transition:stroke .4s,fill .4s}
-.grafo .nodo .tesela{fill:var(--surface-2);stroke:none;transition:fill .4s}
-.grafo .nodo .ico{fill:none;stroke:var(--on-surface);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .4s}
-.grafo .nodo .nom{font-size:12.5px;font-weight:600;fill:var(--on-bg)}
-.grafo .nodo .n{font:400 10px var(--mono);fill:var(--on-surface)}
-.grafo .nodo.on>rect:first-of-type{stroke:var(--acento);stroke-width:1.4}
-.grafo .nodo.on .tesela{fill:var(--tinte)}
-.grafo .nodo.on .ico{stroke:var(--acento)}
-.grafo .pulso{fill:none;stroke:var(--acento);stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center}
-.demo.anima .nodo.on .pulso{animation:pulso 1.3s cubic-bezier(.2,.6,.3,1) 1}
-@keyframes pulso{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.18,1.5)}}
-.permiso{position:absolute;right:2cqw;top:81%;width:min(236px,64cqw);margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);box-shadow:var(--sombra-s);font-size:.76rem;color:var(--on-surface);opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s}
-.permiso.on{opacity:1;transform:none}
-.permiso::before{content:'';position:absolute;top:-6px;right:calc(21.1cqw - 2cqw - 6px);width:10px;height:10px;background:var(--surface);border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
-.permiso code{display:block;margin-bottom:6px;color:var(--acento);font-weight:500}
-.permiso span{display:flex;justify-content:space-between;gap:8px}
-.permiso b{color:var(--on-bg);font-weight:600}
-/* Propuesta del agente */
-.p-agente{background:color-mix(in srgb,var(--surface-2) 45%,var(--surface))}
-.agente{display:grid;gap:12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--sombra-s);font-size:.84rem;align-content:start;transition:opacity .45s,transform .45s}
-.agente:not(.on){opacity:.4;transform:translateY(6px)}
-.agente-cab{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
-.agente-cab>div{flex:1 1 calc(100% - 42px);min-width:0}
-/* El nombre ocupa todo el ancho junto al avatar: el estado va siempre en su propia línea y la tarjeta no cambia de alto al cambiar de estado (sin CLS en la animación). */
-.agente-cab .avatar{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--tinte);color:var(--acento)}
-.agente-cab .avatar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.agente-cab b{font-weight:600;color:var(--on-bg);line-height:1.25;margin-right:6px}
-.agente-cab .ver{display:inline-block;white-space:nowrap;padding:0 6px;border:1px solid var(--line);border-radius:5px;font:400 .68rem/1.5 var(--mono);color:var(--on-surface)}
-.agente h3{margin:2px 0 0;font:500 1.06rem/1.25 var(--display);letter-spacing:-.01em;color:var(--on-bg)}
-.agente .de{margin:-8px 0 0;font-size:.76rem;color:var(--on-surface)}
-.campos{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;padding:12px 0;border-block:1px solid var(--line)}
-.campos div{min-width:0}
-.campos dt{font-size:.72rem;color:var(--on-surface)}
-.campos dd{margin:1px 0 0;color:var(--on-bg);font-weight:500;overflow-wrap:anywhere}
-.importes{margin:0;display:grid;gap:4px;font-variant-numeric:tabular-nums}
-.importes div{display:flex;justify-content:space-between;gap:12px}
-.importes dt{color:var(--on-surface)}
-.importes dd{margin:0;color:var(--on-bg)}
-.importes .total{margin-top:4px;padding-top:8px;border-top:1px dashed var(--line);align-items:baseline}
-.importes .total dt{color:var(--on-bg);font-weight:600}
-.importes .total dd{font:600 1.15rem var(--display);letter-spacing:-.01em}
-.checks{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:.8rem;color:var(--on-bg)}
-.checks li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;align-items:start}
-.checks .ico{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:color-mix(in srgb,var(--bien) 16%,var(--surface));color:var(--bien)}
-.checks .ico svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.checks li.aviso{margin-top:2px;padding:9px 10px;border-radius:9px;background:color-mix(in srgb,var(--mejorable) 11%,var(--surface));border:1px solid color-mix(in srgb,var(--mejorable) 30%,var(--line))}
-.checks li.aviso .ico{background:var(--mejorable);color:var(--on-estado)}
-.checks .diff{display:block;margin-top:3px;font-size:.76rem;color:var(--on-surface);font-variant-numeric:tabular-nums}
-.checks .diff s{text-decoration-thickness:1px}
-.checks .diff b{color:var(--on-bg);font-weight:600}
-.checks .diff s,.checks .diff b{white-space:nowrap}
-.checks li{transition:opacity .35s,transform .35s}
-.agente:not(.on) .checks li{opacity:0;transform:translateY(3px)}
-.agente.on .checks li:nth-child(2){transition-delay:.12s}.agente.on .checks li:nth-child(3){transition-delay:.24s}.agente.on .checks li:nth-child(4){transition-delay:.4s}
-.decision{display:grid}
-.decision>*{grid-area:1/1;transition:opacity .3s}
-.decision>:not(.on){opacity:0;visibility:hidden}
-.decide{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.decide span{font-size:.8rem;font-weight:600;padding:7px 14px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--on-bg);transition:box-shadow .2s,transform .2s}
-.decide .si{background:var(--electric);border-color:var(--electric);color:var(--on-electric)}
-.decide .ter{border-color:transparent;background:none;color:var(--on-surface)}
-.decide .pulsado{box-shadow:0 0 0 4px var(--glow);transform:scale(.97)}
-.firmado{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--on-surface)}
-.firmado b{color:var(--on-bg);font-weight:600}
-.iniciales{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:var(--surface-2);color:var(--on-bg);font:600 .6rem/1 var(--font);letter-spacing:.02em;box-shadow:0 0 0 1px var(--line)}
-/* Estado de la propuesta en pastilla suave: .toca (le toca a una persona, acento), neutro, .bien. */
-.estado.suave{display:inline-flex;align-items:center;gap:6px;font:600 .72rem/1.5 var(--font);letter-spacing:0;text-transform:none;padding:2px 9px 2px 8px;white-space:nowrap;color:var(--on-bg);background:color-mix(in srgb,var(--on-surface) 15%,var(--surface));transition:background-color .35s,color .35s}
-.estado.suave::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
-.estado.suave.toca{color:var(--acento);background:var(--tinte)}
-.estado.suave.bien{color:var(--bien);background:color-mix(in srgb,var(--bien) 14%,var(--surface))}
-.estado.suave.malo{color:var(--malo);background:color-mix(in srgb,var(--malo) 14%,var(--surface))}
-/* Traza: línea de tiempo vertical. Hora en columna fija, punto y paso; .dura (tiempo hasta ese paso) e .iniciales (quién) van en la línea del paso. */
-.traza{list-style:none;margin:0;padding:0;font-size:.8rem}
-.traza li{position:relative;display:grid;grid-template-columns:42px 14px minmax(0,1fr);gap:0 10px;padding:0 0 12px;transition:opacity .4s}
-.traza li::before{content:'';grid-column:2;grid-row:1;align-self:start;justify-self:center;width:10px;height:10px;margin-top:4px;border-radius:50%;border:1.5px solid var(--on-surface);background:var(--surface);box-sizing:border-box;transition:background-color .3s,border-color .3s,box-shadow .3s}
-.traza li::after{content:'';position:absolute;left:58px;top:17px;bottom:-1px;width:1px;background:var(--line)}
-.traza li:last-child::after{display:none}
-.traza li.hecho::after{background:color-mix(in srgb,var(--acento) 55%,var(--line))}
-.traza .t{grid-column:1;grid-row:1;display:grid;font:400 .72rem/1.6 var(--mono);color:var(--on-surface);font-variant-numeric:tabular-nums}
-.traza details{grid-column:3;grid-row:1;min-width:0}
-.traza summary{display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--on-bg);line-height:1.45;list-style:none;border-radius:4px}
-.traza summary::-webkit-details-marker{display:none}
-.traza summary>span:first-child{flex:1;min-width:0;display:flex;align-items:center;gap:6px}
-.traza .dura{flex:none;padding:0 6px;border-radius:5px;background:var(--tinte);font:500 .66rem/1.6 var(--mono);color:var(--acento)}
-.traza li.espera .dura{visibility:hidden}
-.traza summary::after{content:'';flex:none;width:5px;height:5px;margin-left:4px;border-right:1.5px solid var(--on-surface);border-bottom:1.5px solid var(--on-surface);transform:rotate(45deg) translate(-2px,-1px);transition:transform .2s}
-.traza details[open] summary::after{transform:rotate(225deg)}
-.traza summary:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
-.traza summary .iniciales{width:18px;height:18px;font-size:.54rem}
-.traza details p{margin:4px 0 2px;padding:7px 9px;border-radius:7px;background:var(--surface-2);color:var(--on-surface);font-size:.75rem;line-height:1.45}
-.traza li.hecho::before{background:var(--acento);border-color:var(--acento)}
-.traza li.actual::before{background:var(--surface);border-color:var(--acento);box-shadow:0 0 0 4px var(--glow)}
-.traza li.actual summary{font-weight:600}
-.traza li.espera summary{color:var(--on-surface)}
-.traza li.espera .t{visibility:hidden}
-.demo-pie{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-inline:4px}
 .ilustrativo{margin:0;font:400 .72rem var(--mono);color:var(--on-surface)}
 .pausa{font:500 .72rem var(--mono);padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--on-surface);cursor:pointer}
 .pausa:hover{border-color:var(--acento);color:var(--on-bg)}
 .pausa:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
-.demo.pausada *{animation-play-state:paused!important}
-@container demo (max-width:1060px){.app-cuerpo{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"grafo agente" "traza traza"}.app-cuerpo>.p-traza{border-left:0;border-top:1px solid var(--line)}.traza{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(4,auto);column-gap:28px}.traza li:nth-child(4)::after{display:none}}
-@container demo (max-width:700px){.app-cuerpo{grid-template-columns:1fr;grid-template-areas:"grafo" "agente" "traza"}.app-cuerpo>div+div{border-left:0;border-top:1px solid var(--line)}.traza{display:block}.traza li:nth-child(4)::after{display:block}}
-@media (max-width:640px){.app{border-radius:14px}.app-cuerpo>div{padding:12px 12px 16px}.app-barra{padding:0 12px}.campos{grid-template-columns:1fr 1fr}}
-@media (prefers-reduced-motion:reduce){.demo *,.demo *::before{transition:none!important;animation:none!important}}
 
 /* Formulario de contacto (portada): campos en dos columnas, el texto largo a todo el ancho.
    Sin servidor: assets/contacto.js prepara el correo; .estado-form dice qué ha pasado. */

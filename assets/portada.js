@@ -6,6 +6,9 @@
 //    Cada pieza con data-desde/data-hasta recibe .on cuando el paso cae en su tramo.
 // 2. Formulario #piloto: no hay servidor, así que prepara el correo a hola@raiatech.com con los
 //    campos y abre el programa de correo. Sin JS queda el enlace de correo de al lado.
+// 3. Circuito de #como: el HTML trae las figuras completas (sin JS o con prefers-reduced-motion no se
+//    mueve nada). Con movimiento, la animación es CSS (.anima) y .quieta la congela fuera de la vista
+//    o con el botón de pausa.
 (function () {
   var demo = document.getElementById('demo');
   var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -62,6 +65,26 @@
       visible = es[0].isIntersecting;
       if (visible) arranca(); else if (enMarcha) congela();
     }, { threshold: 0.3 }).observe(demo);
+  }
+
+  var circuito = document.getElementById('circuito');
+  if (circuito && !quieto && 'IntersectionObserver' in window) {
+    var cParado = false, cVisible = false;
+    var cBoton = document.createElement('button');
+    cBoton.type = 'button'; cBoton.className = 'pausa';
+    var cPinta = function () {
+      circuito.classList.toggle('quieta', cParado || !cVisible);
+      cBoton.textContent = cParado ? 'Reproducir' : 'Pausar';
+      cBoton.setAttribute('aria-label', cParado ? 'Reproducir la animación del circuito' : 'Pausar la animación del circuito');
+    };
+    cBoton.addEventListener('click', function () { cParado = !cParado; cPinta(); });
+    circuito.insertAdjacentElement('afterend', cBoton);
+    new IntersectionObserver(function (es) {
+      cVisible = es[es.length - 1].isIntersecting;
+      if (cVisible) circuito.classList.add('anima');
+      cPinta();
+    }, { threshold: 0.15 }).observe(circuito);
+    cPinta();
   }
 
   var form = document.getElementById('piloto');

@@ -23,15 +23,15 @@
 :root{--hero:clamp(600px,100vh - 108px,820px)}
 @supports (height:1svh){:root{--hero:clamp(600px,100svh - 108px,820px)}}
 .fondo{position:absolute;inset:0 0 auto;height:calc(var(--hero) + 68px);overflow:hidden;pointer-events:none;z-index:0;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
-.fondo::before{content:'';position:absolute;top:0;left:min(0px,72% - 921px);width:max(110%,1690px);aspect-ratio:1672/941;background:url(images/fondo/puerto-roque-1672.webp) center top/100% auto no-repeat}
+.fondo::before{content:'';position:absolute;top:0;left:min(0px,72% - 921px);width:max(110%,1690px);aspect-ratio:1672/941;background:url(images/fondo/puerto-roque-1672-v2.webp) center top/100% auto no-repeat}
 /* En oscuro, el cielo de la foto aclara la franja de la barra (transparente arriba): ahí la foto va al 15 % hasta los 72 px (la altura de la barra) y llega entera a los 340 px, sin que se note la franja, para que «tech» y el símbolo del logo pasen AA. */
 :root[data-theme=dark] .fondo::before{opacity:.2;-webkit-mask-image:linear-gradient(rgba(0,0,0,.15) 72px,#000 340px);mask-image:linear-gradient(rgba(0,0,0,.15) 72px,#000 340px)}
 /* Hasta 860 px el texto ocupa todo el ancho: la foto se ancla al final del bloque de texto (no a la página) y la peña se ve entera debajo de los botones, mida lo que mida el titular. --pena es lo que baja la foto desde los botones: de la cresta al pie de la imagen, más 24 px de aire. Hasta 640 px, un recorte centrado en la peña (puerto-roque-movil, 600×531); de 641 a 860, la foto entera. */
 @media (max-width:860px){.fondo{display:none}
   :root{--pena:calc(31vw + 24px)}
-  .hero-txt::before{content:'';position:absolute;z-index:-1;pointer-events:none;left:calc(-1*var(--gutter));right:calc(-1*var(--gutter));bottom:calc(-1*var(--pena));aspect-ratio:1672/941;background:url(images/fondo/puerto-roque-1672.webp) 50% 100%/cover no-repeat;-webkit-mask-image:linear-gradient(transparent,#000 34%,#000 60%,transparent);mask-image:linear-gradient(transparent,#000 34%,#000 60%,transparent)}
+  .hero-txt::before{content:'';position:absolute;z-index:-1;pointer-events:none;left:calc(-1*var(--gutter));right:calc(-1*var(--gutter));bottom:calc(-1*var(--pena));aspect-ratio:1672/941;background:url(images/fondo/puerto-roque-1672-v2.webp) 50% 100%/cover no-repeat;-webkit-mask-image:linear-gradient(transparent,#000 34%,#000 60%,transparent);mask-image:linear-gradient(transparent,#000 34%,#000 60%,transparent)}
   :root[data-theme=dark] .hero-txt::before{opacity:.3}}
-@media (max-width:640px){:root{--pena:calc(56vw + 24px)}.hero-txt::before{aspect-ratio:600/531;background-image:url(images/fondo/puerto-roque-movil.webp)}}
+@media (max-width:640px){:root{--pena:calc(56vw + 24px)}.hero-txt::before{aspect-ratio:600/531;background-image:url(images/fondo/puerto-roque-movil-v2.webp)}}
 main.seccionada{overflow-x:clip}
 .hero{min-height:var(--hero);display:grid;align-content:center;padding-block:40px 104px;scroll-margin-top:72px}
 @media (max-width:860px){.hero{display:block;min-height:0;padding-block:72px var(--pena)}}
@@ -42,6 +42,7 @@ main.seccionada{overflow-x:clip}
 :root[data-theme=dark] .hero .label{color:var(--on-bg)}
 .hero h1{font-size:clamp(2.2rem,5.6vw,3.9rem);margin:14px 0 22px}
 .hero h1 span{display:block}
+@media (max-width:860px){.hero h1 span{text-wrap:balance}}
 .hero h1 span+span{color:var(--acento);text-shadow:0 0 2px var(--bg),0 0 4px var(--bg),0 0 4px var(--bg),0 0 4px var(--bg),0 0 12px var(--bg),0 0 24px var(--bg)}
 .modelo-ej{display:grid;gap:0;margin:0}
 .modelo-ej>div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:.9rem}
@@ -55,12 +56,18 @@ main.seccionada{overflow-x:clip}
 .tareas .fase{align-self:flex-start}
 .leyenda{margin:0 0 32px;display:grid;gap:6px;font-size:.86rem;color:var(--on-surface)}
 .leyenda div{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
-.coste{font-family:var(--display);font-size:clamp(1.15rem,2vw,1.35rem);line-height:1.4;letter-spacing:-.01em;color:var(--on-bg);margin:0 0 40px;max-width:40em}
-.coste span{display:block}
-.coste span+span{margin-top:10px}
-.aparte{margin:48px 0 0;padding-top:18px;border-top:1px solid var(--line);max-width:62ch}
-.aparte p{margin:0 0 16px;color:var(--on-bg)}
-.aparte b{font-family:var(--display);font-weight:500;font-size:clamp(1.3rem,2.4vw,1.6rem);letter-spacing:-.01em;display:block;color:var(--acento)}
+/* 01 #problema: título y entradilla, las dos frases de .coste y el cierre (.aparte) van en las mismas dos mitades; entre medias, las tres .col. Hasta 860 px, una columna. */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 56px}
+.planteo{align-items:end;margin-bottom:48px}
+.planteo h2,.planteo .intro{margin-bottom:0}
+.planteo h2{text-wrap:balance}
+.planteo .intro{font-size:1.05rem}
+.coste{font-family:var(--display);font-size:clamp(1.2rem,1.65vw,1.3rem);line-height:1.45;letter-spacing:-.01em;color:var(--on-bg);margin:0 0 56px;padding-top:20px;border-top:1px solid var(--line)}
+.coste span{max-width:32em}
+.aparte{align-items:center;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
+.aparte p{margin:0;color:var(--on-bg);max-width:62ch}
+.aparte b{font-family:var(--display);font-weight:500;font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.2;letter-spacing:-.02em;color:var(--acento)}
+@media (max-width:860px){.duo{grid-template-columns:1fr}.planteo{margin-bottom:32px}.coste{margin-bottom:40px}.aparte{margin-top:40px}}
 .comparar{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:40px}
 .comparar th,.comparar td{text-align:left;padding:12px 14px 12px 0;border-top:1px solid var(--line);vertical-align:top}
 .comparar thead th{font:500 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--on-surface);border-top:0}
@@ -164,7 +171,7 @@ main.seccionada{overflow-x:clip}
     <div class="hero-txt">
       <div class="hero-tit">
         <p class="label">Agentes de IA para pymes</p>
-        <h1><span>Opera como una empresa nativa de IA.</span> <span>Sin tener un equipo de IA.</span></h1>
+        <h1><span>Opera como una empresa nativa de&nbsp;IA.</span> <span>Sin tener un equipo de&nbsp;IA.</span></h1>
         <p class="entradilla">Modelamos tu empresa, te decimos dónde compensa la IA y en qué orden, y ponemos agentes a hacer el trabajo.</p>
       </div>
       <div class="ctas"><a class="btn" href="#contacto">Solicita un piloto</a><a class="btn sec" href="#como">Ver cómo funciona →</a></div>
@@ -173,15 +180,17 @@ main.seccionada{overflow-x:clip}
 
   <section id="problema"><div class="wrap">
     <p class="label"><span class="n">01</span> / El problema</p>
-    <h2>La IA ya sabe hacer trabajo de oficina. Lo que no sabe es cómo funciona tu empresa.</h2>
-    <p class="intro">Cada semana alguien en tu empresa pasa facturas al programa, reparte el correo y persigue pagos. Crees que te falta una IA mejor. Te falta poder fiarte de la que ya existe.</p>
-    <p class="coste"><span>Un dato mal pasado no falla el día que entra. Falla al cerrar el mes, cuando ya hay que buscarlo.</span> <span>Y cuando la persona que sabe cómo se hace se va de vacaciones, el trabajo se para.</span></p>
+    <div class="duo planteo">
+      <h2>La IA ya puede hacer el trabajo. Le falta conocer tu empresa.</h2>
+      <p class="intro">Ya sabe leer un correo, buscar un dato, preparar un presupuesto y dejarlo escrito en el programa. Pero en tu empresa lo sigue haciendo todo una persona, porque nadie le ha explicado a la IA cómo trabajáis.</p>
+    </div>
+    <p class="coste duo"><span>No sabe quién aprueba un descuento, qué cliente paga siempre tarde ni por qué ese pedido se prepara distinto.</span> <span>Eso lo sabe tu gente. Y cuando alguien se va de vacaciones, su trabajo se para.</span></p>
     <div class="grid3 cols">
       <div class="col"><h3>No hay equipo técnico</h3><p>Una empresa de treinta personas no tiene a nadie que diseñe, pruebe y vigile un agente, así que cada cambio depende de un proveedor externo.</p></div>
       <div class="col"><h3>Las automatizaciones sueltas se rompen</h3><p>Cada flujo se monta desde cero, con lo justo para que funcione. Cuando cambia un formato, falla sin avisar y nadie se entera hasta fin de mes.</p></div>
-      <div class="col"><h3>Nadie sabe qué hizo la IA</h3><p>Si no queda escrito qué entró, qué se decidió y quién lo aprobó, nadie firma lo que una máquina ha escrito en la contabilidad.</p></div>
+      <div class="col"><h3>Nadie sabe qué hizo la IA</h3><p>Si no queda escrito qué entró, qué se decidió y quién lo aprobó, nadie se hace responsable de lo que ha hecho una máquina.</p></div>
     </div>
-    <div class="aparte"><p>Las empresas que ya usan IA en serio no automatizan tareas sueltas. Primero modelan cómo funciona la empresa, y luego dejan que los agentes trabajen dentro de ese modelo, con una persona que aprueba y todo por escrito.</p><b>Raiatech es esa base.</b></div>
+    <div class="aparte duo"><p>Las empresas que ya usan IA en serio no automatizan tareas sueltas. Primero modelan cómo funciona la empresa, y luego dejan que los agentes trabajen dentro de ese modelo, con una persona que aprueba y todo por escrito.</p><b>Raiatech es esa base.</b></div>
   </div></section>
 
   <section id="como"><div class="wrap">

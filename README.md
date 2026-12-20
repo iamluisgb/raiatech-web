@@ -6,7 +6,7 @@ Web de Raiatech (raiatech.com): agentes de IA para pymes (portada) y servicios t
 index.html              portada: el producto (modelo, agentes, tareas, seguridad, cómo empezar) y contacto
 servicios.html          servicios técnicos: auditorías, ingeniero por jornadas, formación, pruebas y dudas
 assets/site.js          tema claro/oscuro, menú de móvil y firma del pie (todas las páginas)
-assets/portada.js       solo portada: animación del visual del producto, circuito de «Cómo funciona» y formulario de piloto
+assets/portada.js       solo portada: animación del circuito de «Cómo funciona» y formulario de piloto
 assets/raiatech.css     design system compartido (tokens y componentes); reglas en AGENTS.md
 patterns.html           muestra de componentes (noindex)
 auditoria-ejemplo.html  informe real de fnfanalytics.com: primera versión (11-jul-2026) frente a la de hoy (noindex)

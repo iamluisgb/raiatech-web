@@ -1,6 +1,6 @@
 // Solo para la portada (index.html).
-// 1. Formulario #piloto: no hay servidor, así que prepara el correo a hola@raiatech.com con los
-//    campos y abre el programa de correo. Sin JS queda el enlace de correo de al lado.
+// 1. Formulario #piloto: manda los campos a /api/contacto (_workers/formulario), que los envía por correo.
+//    Si falla, ofrece el mismo mensaje por mailto.
 // 2. Circuito de #como: el HTML trae las figuras completas (sin JS o con prefers-reduced-motion no se
 //    mueve nada). Con movimiento, una secuencia en bucle cuenta los cuatro pasos en orden y la vuelta a 01.
 (function () {
@@ -150,21 +150,39 @@
 
   var form = document.getElementById('piloto');
   if (form) {
-    var aviso = document.getElementById('piloto-estado');
+    var aviso = document.getElementById('piloto-estado'), boton = form.querySelector('button[type=submit]');
+    var v = function (n) { return form.elements[n].value.trim(); };
+    var di = function (texto, fallo) { aviso.textContent = texto; aviso.classList.toggle('fallo', !!fallo); };
+    // Si el envío falla, nadie pierde lo escrito: un enlace abre el correo con el mensaje ya puesto.
+    var falla = function () {
+      di('No se ha podido enviar. ', true);
+      var a = document.createElement('a');
+      a.href = 'mailto:hola@raiatech.com?subject=' + encodeURIComponent('Una tarea que se repite') +
+        '&body=' + encodeURIComponent(v('tarea') + '\n\n' + v('nombre') + '\n' + v('correo'));
+      a.textContent = 'Envíalo desde tu correo';
+      aviso.appendChild(a);
+    };
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (!form.checkValidity()) {
-        var mal = form.querySelector(':invalid');
-        aviso.textContent = 'Falta tu nombre, un correo válido o la tarea que se repite.';
+      if (boton.disabled) return;
+      var mal = form.querySelector(':invalid');
+      if (mal || !v('nombre') || !v('tarea')) {
+        di('Falta tu nombre, un correo válido o la tarea que se repite.', true);
         if (mal) mal.focus();
         return;
       }
-      var v = function (n) { return form.elements[n].value.trim(); };
-      var cuerpo = 'Nombre: ' + v('nombre') + '\nEmpresa: ' + v('empresa') + '\nCorreo: ' + v('correo') +
-        '\nCuántos somos: ' + v('cuantos') + '\n\n¿Qué tarea se repite?\n' + v('tarea') + '\n';
-      var asunto = 'Solicitud de piloto' + (v('empresa') ? ' · ' + v('empresa') : '');
-      location.href = 'mailto:hola@raiatech.com?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpo);
-      aviso.textContent = 'Se ha abierto tu correo con el mensaje listo: envíalo y te contestamos en 48 horas. Si no se abre, escríbenos a hola@raiatech.com.';
+      boton.disabled = true;
+      di('Enviando…');
+      var corte = new AbortController(), reloj = setTimeout(function () { corte.abort(); }, 15000);
+      fetch(form.getAttribute('action'), {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: corte.signal,
+        body: JSON.stringify({ nombre: v('nombre'), correo: v('correo'), tarea: v('tarea'), web: v('web') })
+      }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        form.reset();
+        di('Recibido. Te contestamos en 48 horas.');
+        if (window.umami) umami.track('contacto-enviado');
+      }).catch(falla).then(function () { clearTimeout(reloj); boton.disabled = false; });
     });
   }
 })();

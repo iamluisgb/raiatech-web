@@ -6,7 +6,17 @@
 //    Sin JS funciona con :target; con JS es un botón con aria-expanded, Escape cierra y
 //    devuelve el foco, y se cierra al elegir un enlace, al tocar fuera o al salir el foco.
 // 3. Firma del pie: el ramiforme se dibuja la primera vez que se ve.
+// 4. Visitas con Umami (sin cookies): /u/s.js es la copia propia del script. La propiedad la comparten
+//    varias webs, así que en los informes se filtra por hostname. Solo cuenta en raiatech.com.
 (function () {
+  if (/^(www\.)?raiatech\.com$/.test(location.hostname)) {
+    var u = document.createElement('script');
+    u.src = '/u/s.js'; u.defer = true;
+    u.dataset.websiteId = '08c1619b-4bb8-471b-9dc9-9b6cda88e8ae';
+    u.dataset.hostUrl = 'https://cloud.umami.is';
+    document.head.appendChild(u);
+  }
+
   var raiz = document.documentElement, clave = 'tema';
   var sistema = matchMedia('(prefers-color-scheme: light)');
   function guardado() { try { return localStorage.getItem(clave); } catch (e) { return null; } }

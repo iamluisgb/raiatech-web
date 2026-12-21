@@ -46,6 +46,7 @@ body>header.abierto .menu .x{display:block}
   body>header.abierto nav,body>header nav:target{display:flex}
 }
 @media (min-width:861px) and (max-width:1100px){body>header .wrap{gap:10px}body>header nav a{padding:7px 9px;font-size:.8125rem}.acciones{gap:6px}}
+@media (max-width:379px){.btn.cta .largo{display:none}}
 @media (max-width:359px){.acciones{gap:2px}.btn.cta{padding:7px 10px}}
 .logo{font-family:var(--display);font-weight:700;font-size:1.1rem;letter-spacing:-.02em;text-decoration:none}
 .logo span{color:var(--acento)}
@@ -190,7 +191,11 @@ svg.firma path{fill:currentColor;stroke:currentColor;stroke-width:2}
 .pausa:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
 
 /* Formulario de contacto (portada): campos en dos columnas, el texto largo a todo el ancho.
-   Sin servidor: assets/contacto.js prepara el correo; .estado-form dice qué ha pasado. */
+   assets/portada.js lo manda a /api/contacto (_workers/formulario); .estado-form dice qué ha pasado. .trampa: campo oculto para bots. */
+.formulario .trampa{position:absolute;left:-9999px}
+.estado-form a{color:var(--acento)}
+.estado-form.fallo{color:var(--malo)}
+.formulario button[disabled]{opacity:.6;cursor:default}
 .formulario{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;max-width:760px}
 .formulario label{display:grid;gap:6px;font-size:.86rem;font-weight:600;color:var(--on-bg)}
 .formulario .ancho{grid-column:1/-1}

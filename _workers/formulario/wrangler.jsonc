@@ -1,0 +1,23 @@
+// Formulario de contacto de raiatech.com → correo de Luis. Mismo esquema que fnf-formulario
+// (fnfanalytics-web), pero en el propio dominio: sin CORS ni cambios en la CSP.
+// Deploy: `npx wrangler deploy` desde aquí, con CLOUDFLARE_API_TOKEN y CLOUDFLARE_ACCOUNT_ID.
+// El destino es un secret y no va en el repo, que es público: `npx wrangler secret put DESTINO`
+// (una dirección verificada en Email Routing: así el envío es gratis).
+{
+  "name": "raiatech-formulario",
+  "main": "src/index.js",
+  "compatibility_date": "2026-07-01",
+  "workers_dev": false,
+  "observability": { "enabled": true, "head_sampling_rate": 1 },
+  // Más específica que raiatech.com/* (raiatech-cabeceras), así que gana.
+  "routes": [
+    { "pattern": "raiatech.com/api/contacto", "zone_name": "raiatech.com" },
+    { "pattern": "www.raiatech.com/api/contacto", "zone_name": "raiatech.com" }
+  ],
+  "vars": { "REMITENTE": "web@raiatech.com" },
+  "send_email": [{ "name": "CORREO" }],
+  // El contador va por cuenta, no por Worker: namespace_id tiene que ser único.
+  "ratelimits": [
+    { "name": "ENVIOS", "namespace_id": "3103", "simple": { "limit": 5, "period": 60 } }
+  ]
+}

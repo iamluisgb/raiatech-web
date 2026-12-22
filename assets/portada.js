@@ -1,25 +1,21 @@
 // Solo para la portada (index.html).
 // 1. Formulario #piloto: manda los campos a /api/contacto (_workers/formulario), que los envía por correo.
 //    Si falla, ofrece el mismo mensaje por mailto.
-// 2. Circuito de #como: el HTML trae las figuras completas (sin JS o con prefers-reduced-motion no se
-//    mueve nada). Con movimiento, una secuencia en bucle cuenta los cuatro pasos en orden y la vuelta a 01.
+// 2. Circuito de #como: un solo dibujo que cambia con el paso que se lee (el que cruza la línea de lectura, o el que
+//    se señala). Al entrar, cada figura cuenta su paso una vez y se queda quieta; con prefers-reduced-motion, solo cambia.
 (function () {
   var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var circuito = document.getElementById('circuito');
-  if (circuito && !quieto && 'IntersectionObserver' in window && circuito.animate) {
-    // Cada figura tiene su pista, en segundos desde que le toca: empieza y acaba en la figura completa.
-    // En escritorio las cuatro pistas van seguidas en una vuelta de VUELTA_C s (INICIO marca la entrada de
-    // cada una); en una columna no caben juntas, así que cada figura repite la suya (SOLA s) mientras se ve.
-    var VUELTA_C = 14, INICIO = [0.2, 3.2, 5.4, 10.1], SOLA = [6, 5, 8, 6.4];
-    var columna = matchMedia('(max-width: 860px)');
-    var figuras = circuito.querySelectorAll('.pasos>li'), lineaVuelta = circuito.querySelector('.vuelta');
+  if (circuito && !circuito.classList.contains('relato')) { // huella.js lleva la versión completa
+    var DURA = [4.6, 2.6, 6.4, 2.5], RITMO = 1.35; // segundos de cada pista y velocidad
+    var figuras = circuito.querySelectorAll('.pasos>li');
     var SUAVE = 'cubic-bezier(.4,0,.2,1)';
-    var grupos = [], cParado = false, pulsoVuelta = null;
+    var figs = Array.prototype.map.call(figuras, function (li) { return li.querySelector('.fig'); });
 
     function pistas(k, anota) {
-      var li = figuras[k];
-      var una = function (s) { return li.querySelector(s); };
-      var cada = function (s, f) { Array.prototype.forEach.call(li.querySelectorAll(s), f); };
+      var fig = figs[k];
+      var una = function (s) { return fig.querySelector(s); };
+      var cada = function (s, f) { Array.prototype.forEach.call(fig.querySelectorAll(s), f); };
       // Señal que recorre un trazo (pathLength=100) de t a t+d.
       var senal = function (el, t, d, largo) {
         var l = largo || 16, dash = l + ' 300';
@@ -43,17 +39,15 @@
         });
         cada('.nodo', function (el, i) { anota(el, [[0, { opacity: 1 }], [0.4, { opacity: 0.25 }], [cae[i] + 0.7, { opacity: 0.25 }], [cae[i] + 1, { opacity: 1 }]]); });
         cada('.une', function (el, i) { traza(el, 1.9 + i * 0.06, 0.5, 0.4); });
-        senal(una('.flecha .pulso'), 2.8, 0.7, 30);
       } else if (k === 1) {
         // 02: cada entrada manda su señal y, al juntarse, aparece la propuesta.
         cada('.entrada', function (el, i) {
           var t = 0.3 + i * 0.3;
           anota(el, [[t, { transform: 'translateY(0px)' }], [t + 0.35, { transform: 'translateY(-5px)' }], [t + 0.9, { transform: 'translateY(0px)' }]]);
         });
-        cada('.fig .pulso', function (el, i) { senal(el, 0.5 + i * 0.3, 0.9, 18); });
+        cada('.pulso', function (el, i) { senal(el, 0.5 + i * 0.3, 0.9, 18); });
         anota(una('.propuesta'), [[0, { opacity: 1, transform: 'translateY(0px)' }], [0.35, { opacity: 0.22, transform: 'translateY(0px)' }], [0.36, { opacity: 0.22, transform: 'translateY(6px)' }],
           [1.3, { opacity: 0.22, transform: 'translateY(6px)' }], [2, { opacity: 1, transform: 'translateY(0px)' }]]);
-        senal(una('.flecha .pulso'), 2, 0.7, 30);
       } else if (k === 2) {
         // 03: la propuesta llega, se para y espera con la puerta apagada; la persona aprueba y sigue por detrás.
         var fuera = 'translate(-34px,17px)', quieta = 'translate(0px,0px)', paso = 'translate(122px,-61px)';
@@ -68,9 +62,8 @@
         anota(una('.abierta'), [[0, { opacity: 1 }], [0.5, { opacity: 0 }], [APRUEBA, { opacity: 0 }], [APRUEBA + 0.4, { opacity: 1 }]]);
         anota(una('.persona'), [[0, { opacity: 1 }], [0.5, { opacity: 0.22 }], [1.5, { opacity: 0.22 }], [2, { opacity: 0.6 }], [2.5, { opacity: 0.22 }], [3, { opacity: 0.6 }], [3.5, { opacity: 0.22 }], [APRUEBA + 0.3, { opacity: 1 }]]);
         anota(una('.visto'), [[APRUEBA + 0.1, { opacity: 0 }], [APRUEBA + 0.4, { opacity: 1 }], [5.8, { opacity: 1 }], [6.3, { opacity: 0 }]]);
-        senal(una('.flecha .pulso'), 4.7, 0.6, 30);
       } else {
-        // 04: las capas se apilan de abajo arriba, sale la marca y el recorrido vuelve a 01.
+        // 04: las capas se apilan de abajo arriba, y sale la marca.
         cada('.capa', function (el, i) {
           if (!i) return;
           var t = 0.5 + (i - 1) * 0.24;
@@ -78,74 +71,50 @@
             [t, { opacity: 0.28, transform: 'translateY(-14px)' }], [t + 0.45, { opacity: 1, transform: 'translateY(0px)' }]]);
         });
         traza(una('.ok'), 1.9, 0.4, 0.35);
-        if (pulsoVuelta) senal(pulsoVuelta, 2.2, 1.1, columna.matches ? 8 : 12);
       }
     }
 
-    // La vuelta es un borde fluido: se le pone encima un trazo con sus mismas medidas para la señal.
-    function trazaVuelta() {
-      var w = lineaVuelta.offsetWidth, h = lineaVuelta.offsetHeight, r = columna.matches ? 18 : 14;
-      var d = columna.matches
-        ? 'M0 ' + h + 'H' + (w - r) + 'A' + r + ' ' + r + ' 0 0 0 ' + w + ' ' + (h - r) + 'V' + r + 'A' + r + ' ' + r + ' 0 0 0 ' + (w - r) + ' 0H0'
-        : 'M' + w + ' 0V' + (h - r) + 'A' + r + ' ' + r + ' 0 0 1 ' + (w - r) + ' ' + h + 'H' + r + 'A' + r + ' ' + r + ' 0 0 1 0 ' + (h - r) + 'V0';
-      if (!pulsoVuelta) {
-        var ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
-        pulsoVuelta = document.createElementNS(ns, 'path');
-        pulsoVuelta.setAttribute('class', 'pulso'); pulsoVuelta.setAttribute('pathLength', '100');
-        svg.appendChild(pulsoVuelta); lineaVuelta.appendChild(svg);
-      }
-      pulsoVuelta.setAttribute('d', d);
+    var activo = -1, anims = [];
+    function anima(el, pista, total) {
+      var copia = function (p, offset) { var f = { offset: offset, easing: p[2] || SUAVE }; for (var c in p[1]) f[c] = p[1][c]; return f; };
+      var kf = pista.map(function (p) { return copia(p, p[0] / total); });
+      if (kf[0].offset > 0) kf.unshift(copia(pista[0], 0));
+      if (kf[kf.length - 1].offset < 1) kf.push(copia(pista[pista.length - 1], 1));
+      var a = el.animate(kf, { duration: total * 1000 });
+      a.playbackRate = RITMO; anims.push(a);
     }
-
-    function corre(g) {
-      g.anims.forEach(function (a) { if (g.visible && !cParado) a.play(); else a.pause(); });
+    function pon(k, cuenta) {
+      if (k === activo) return;
+      activo = k;
+      anims.forEach(function (a) { a.cancel(); }); anims = [];
+      figs.forEach(function (f, i) { f.classList.toggle('activa', i === k); figuras[i].classList.toggle('activo', i === k); });
+      if (cuenta && !quieto && figs[k].animate) pistas(k, function (el, pista) { anima(el, pista, DURA[k]); });
     }
-    // Un grupo arranca cuando se ve bastante y, al salir del todo, vuelve al principio (figura completa).
-    function grupo(mira, umbral) {
-      var g = { anims: [], visible: false };
-      g.ojo = new IntersectionObserver(function (es) {
-        var e = es[es.length - 1];
-        if (!e.isIntersecting) { g.visible = false; g.anims.forEach(function (a) { a.pause(); a.currentTime = 0; }); }
-        else if (e.intersectionRatio >= umbral) { g.visible = true; corre(g); }
-      }, { threshold: [0, umbral] });
-      g.ojo.observe(mira);
-      grupos.push(g);
-      return g;
+    var fija = document.createElement('div'), escena = document.createElement('div');
+    fija.className = 'escena-fija'; escena.className = 'escena'; escena.setAttribute('aria-hidden', 'true');
+    figs.forEach(function (f) { escena.appendChild(f); });
+    fija.appendChild(escena); circuito.insertBefore(fija, circuito.firstChild);
+    circuito.classList.add('una');
+    pon(0, false);
+    // Paso que se lee. En una columna, el último que se ha acercado al dibujo fijo. En dos, el bloque
+    // entero cabe en pantalla: los cuatro pasos se reparten mientras su borde superior sube del 45 % al -5 %.
+    var columna = matchMedia('(max-width: 860px)');
+    var pedido = false, primera = true;
+    function lee() {
+      pedido = false;
+      var caja = circuito.getBoundingClientRect(), linea = fija.getBoundingClientRect().bottom + 130, k = 0;
+      if (caja.bottom < 0 || caja.top > innerHeight) return;
+      if (primera) { primera = false; activo = -1; }
+      if (columna.matches) { for (var i = 1; i < figuras.length; i++) if (figuras[i].getBoundingClientRect().top < linea) k = i; }
+      else k = Math.max(0, Math.min(3, Math.floor((0.45 - caja.top / innerHeight) / 0.125)));
+      pon(k, true);
     }
-    function anima(g, el, pista, inicio, total) {
-      var kf = pista.map(function (p) {
-        var f = { offset: (inicio + p[0]) / total, easing: p[2] || SUAVE };
-        for (var c in p[1]) f[c] = p[1][c];
-        return f;
-      });
-      var borde = function (p, offset) { var f = { offset: offset }; for (var c in p[1]) f[c] = p[1][c]; return f; };
-      kf.unshift(borde(pista[0], 0)); kf.push(borde(pista[pista.length - 1], 1));
-      var a = el.animate(kf, { duration: total * 1000, iterations: Infinity });
-      a.pause(); g.anims.push(a);
-    }
-    function monta() {
-      grupos.forEach(function (g) { g.ojo.disconnect(); g.anims.forEach(function (a) { a.cancel(); }); });
-      grupos = [];
-      trazaVuelta();
-      var junto = columna.matches ? null : grupo(circuito, 0.35);
-      for (var k = 0; k < figuras.length; k++) (function (k) {
-        var g = junto || grupo(figuras[k].querySelector('.fig'), 0.9);
-        pistas(k, function (el, pista) { anima(g, el, pista, junto ? INICIO[k] : 0.4, junto ? VUELTA_C : SOLA[k]); });
-      })(k);
-    }
-
-    var cBoton = document.createElement('button');
-    cBoton.type = 'button'; cBoton.className = 'pausa';
-    var cPinta = function () {
-      cBoton.textContent = cParado ? 'Reproducir' : 'Pausar';
-      cBoton.setAttribute('aria-label', cParado ? 'Reproducir la animación del circuito' : 'Pausar la animación del circuito');
-    };
-    cBoton.addEventListener('click', function () { cParado = !cParado; cPinta(); grupos.forEach(corre); });
-    cPinta();
-    circuito.insertAdjacentElement('afterend', cBoton);
-    monta();
-    columna.addEventListener('change', monta);
-    new ResizeObserver(trazaVuelta).observe(lineaVuelta);
+    addEventListener('scroll', function () { if (!pedido) { pedido = true; requestAnimationFrame(lee); } }, { passive: true });
+    addEventListener('resize', lee);
+    lee();
+    Array.prototype.forEach.call(figuras, function (li, i) {
+      li.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') pon(i, true); });
+    });
   }
 
   var form = document.getElementById('piloto');
@@ -185,4 +154,70 @@
       }).catch(falla).then(function () { clearTimeout(reloj); boton.disabled = false; });
     });
   }
+})();
+
+/* Tareas, el caso: la decisión de quien visita la página monta las piezas que siguen. Sin JS se lee el camino de reclamar. */
+(()=>{
+  const caso=document.getElementById('caso'),pie=document.getElementById('caso-pie');
+  if(!caso)return;
+  const mandos=caso.querySelector('.decidir'),hueco=caso.querySelector('.hueco'),finales=[...caso.querySelectorAll('[data-si]')];
+  const cierre={reclamar:'Ejemplo ilustrativo. No pagas nada hasta que llegue la factura corregida.',aceptar:'Ejemplo ilustrativo. Queda escrito que faltaban dos cajas y quién aceptó pagarlas.'};
+  finales.forEach(p=>p.hidden=true);hueco.hidden=false;mandos.hidden=false;pie.setAttribute('role','status');
+  mandos.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b||b.getAttribute('aria-pressed')==='true')return;
+    mandos.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    hueco.hidden=true;pie.textContent=cierre[b.dataset.d];
+    finales.forEach(p=>{p.getAnimations().forEach(a=>a.cancel());p.hidden=p.dataset.si!==b.dataset.d});
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    const lado=matchMedia('(min-width:1201px)').matches?'translateX(48px)':'translateY(32px)';
+    finales.filter(p=>!p.hidden).forEach((p,i)=>p.animate([{opacity:0,transform:lado},{opacity:1,transform:'none'}],{duration:560,delay:i*160,easing:'cubic-bezier(.2,.9,.25,1.04)',fill:'backwards'}));
+  });
+})();
+
+/* Tareas: los bloques se sueltan de la rejilla y encajan en el orden del trabajo elegido. Sin JS se ven los ocho. */
+(()=>{
+  const caja=document.getElementById('piezas'),barra=document.querySelector('.montar');
+  if(!caja||!barra)return;
+  const trabajos={
+    pedido:[
+      ['leer','Saca el cliente, los artículos y las cantidades del correo.'],
+      ['cotejar','Mira la tarifa de ese cliente y lo que queda en el almacén.'],
+      ['persona','Confirma el pedido o lo cambia.'],
+      ['apuntar','Lo da de alta en tu programa.'],
+      ['redactar','Prepara la confirmación para el cliente.']],
+    cobro:[
+      ['cotejar','Cruza las facturas con los cobros y encuentra las vencidas.'],
+      ['buscar','Reúne lo hablado antes con ese cliente.'],
+      ['redactar','Prepara el aviso.'],
+      ['persona','Lo lee, lo cambia si quiere y da el visto bueno.'],
+      ['seguir','Si en una semana no hay pago, vuelve a avisarte.']],
+    parte:[
+      ['leer','Una nota de voz se convierte en labor, parcela, personas y horas. Si falta un dato, lo pregunta.'],
+      ['cotejar','Compara el producto, la dosis y el plazo con el registro oficial. Si algo no cuadra, avisa.'],
+      ['persona','Corrige o confirma. Sin eso no se guarda.'],
+      ['apuntar','Queda en el cuaderno, con quién lo dictó y quién lo confirmó.'],
+      ['resumir','Suma el coste de cada parcela.']]};
+  const piezas=[...caja.children],texto=new Map(piezas.map(p=>[p,p.querySelector('.que').textContent]));
+  const quieto=matchMedia('(prefers-reduced-motion:reduce)');
+  const poner=clave=>{
+    const t=trabajos[clave],antes=new Map(piezas.filter(p=>!p.hidden).map(p=>[p,p.getBoundingClientRect()]));
+    piezas.forEach(p=>p.getAnimations().forEach(a=>a.cancel()));
+    caja.classList.toggle('montada',!!t);
+    piezas.forEach(p=>{p.hidden=t?true:p.dataset.b==='persona';p.classList.remove('ultima');p.querySelector('.que').textContent=texto.get(p);if(!t)caja.append(p)});
+    if(t){
+      caja.style.setProperty('--n',t.length);
+      const usadas=t.map(([b,q])=>{const p=piezas.find(x=>x.dataset.b===b);p.hidden=false;p.querySelector('.que').textContent=q;return p});
+      usadas.at(-1).classList.add('ultima');
+      caja.prepend(...usadas);
+    }
+    barra.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===clave));
+    if(quieto.matches)return;
+    [...caja.children].filter(p=>!p.hidden).forEach((p,i)=>{
+      const a=antes.get(p),d=p.getBoundingClientRect();
+      p.animate(a?[{transform:`translate(${a.left-d.left}px,${a.top-d.top}px)`},{transform:'none'}]:[{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],
+        {duration:620,delay:i*45,easing:'cubic-bezier(.2,.9,.25,1.04)',fill:'backwards'});
+    });
+  };
+  barra.hidden=false;
+  barra.addEventListener('click',e=>{const b=e.target.closest('button');if(b)poner(b.dataset.f)});
 })();

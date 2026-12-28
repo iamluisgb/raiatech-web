@@ -22,4 +22,4 @@ Esta web informa de los servicios de Raiatech y de sus aplicaciones. Sus textos 
 Esta web se rige por la legislación española.
 
 © 2026 Raiatech · España
-[Servicios](servicios)[Aviso legal](aviso-legal.html)[Privacidad](privacidad.html)[Términos](terminos.html)[hola@raiatech.com](mailto:hola@raiatech.com)
+[Servicios](servicios)[Aviso legal](aviso-legal)[Privacidad](privacidad)[Términos](terminos)[hola@raiatech.com](mailto:hola@raiatech.com)

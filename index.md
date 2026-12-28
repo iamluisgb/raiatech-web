@@ -227,4 +227,4 @@ Estamos eligiendo las primeras empresas piloto.NombreCorreoNo rellenes esto¿Qu�
 Solo usamos estos datos para contestarte. [Privacidad](privacidad)[hola@raiatech.com](mailto:hola@raiatech.com)
 
 © 2026 Raiatech · Agentes de IA para pymes
-[Servicios](servicios)[Aviso legal](aviso-legal.html)[Privacidad](privacidad.html)[Términos](terminos.html)[hola@raiatech.com](mailto:hola@raiatech.com)
+[Servicios](servicios)[Aviso legal](aviso-legal)[Privacidad](privacidad)[Términos](terminos)[hola@raiatech.com](mailto:hola@raiatech.com)

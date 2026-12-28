@@ -10,7 +10,7 @@ Actualizado el 21 de diciembre de 2026.
 
 ## Responsable
 
-Los datos que se indican en el [aviso legal](aviso-legal.html). Para cualquier asunto de privacidad: [hola@raiatech.com](mailto:hola@raiatech.com).
+Los datos que se indican en el [aviso legal](aviso-legal). Para cualquier asunto de privacidad: [hola@raiatech.com](mailto:hola@raiatech.com).
 
 ## Qué datos trato y para qué
 
@@ -39,4 +39,4 @@ Puedes pedir acceso, rectificación, supresión, oposición, limitación o porta
 Bookreader y Areté tienen su propio funcionamiento: consulta la información de privacidad dentro de cada app.
 
 © 2026 Raiatech · España
-[Servicios](servicios)[Aviso legal](aviso-legal.html)[Privacidad](privacidad.html)[Términos](terminos.html)[hola@raiatech.com](mailto:hola@raiatech.com)
+[Servicios](servicios)[Aviso legal](aviso-legal)[Privacidad](privacidad)[Términos](terminos)[hola@raiatech.com](mailto:hola@raiatech.com)

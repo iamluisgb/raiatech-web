@@ -49,4 +49,4 @@ Por qué así: en una web informativa lo que más cuesta dinero es que no la enc
 - **v1 · 1-dic-2026.** Primera versión. Sustituye a la rúbrica a criterio sobre 4 por área.
 
 © 2026 Raiatech · España
-[Aviso legal](aviso-legal.html)[Privacidad](privacidad.html)[Términos](terminos.html)[hola@raiatech.com](mailto:hola@raiatech.com)
+[Aviso legal](aviso-legal)[Privacidad](privacidad)[Términos](terminos)[hola@raiatech.com](mailto:hola@raiatech.com)

@@ -250,7 +250,7 @@ Te lo digo en la primera llamada. Mejor perder un cliente que venderte algo que 
 ## Empieza por saber qué falla.
 
 Mándame el enlace de tu web o tu app y dos líneas de contexto. Te contesto yo en menos de 48 horas con el paquete que te encaja y su precio cerrado. Trabajo en remoto y firmo un acuerdo de confidencialidad si hace falta.[hola@raiatech.com](mailto:hola@raiatech.com)
-[Quiero una auditoría](mailto:hola@raiatech.com?subject=Auditor%C3%ADa%20t%C3%A9cnica)[Quiero un ingeniero en mi equipo](mailto:hola@raiatech.com?subject=Ingeniero%20en%20mi%20equipo)[Quiero formación para mi equipo](mailto:hola@raiatech.com?subject=Formaci%C3%B3n%20para%20mi%20equipo)[Aún no lo tengo claro](mailto:hola@raiatech.com?subject=Tengo%20un%20problema%20t%C3%A9cnico)
+[Quiero una auditoría](mailto:hola@raiatech.com)[Quiero un ingeniero en mi equipo](mailto:hola@raiatech.com)[Quiero formación para mi equipo](mailto:hola@raiatech.com)[Aún no lo tengo claro](mailto:hola@raiatech.com)
 
 © 2026 Raiatech · Agentes de IA para pymes
-[Servicios](servicios)[Aviso legal](aviso-legal.html)[Privacidad](privacidad.html)[Términos](terminos.html)[hola@raiatech.com](mailto:hola@raiatech.com)
+[Servicios](servicios)[Aviso legal](aviso-legal)[Privacidad](privacidad)[Términos](terminos)[hola@raiatech.com](mailto:hola@raiatech.com)

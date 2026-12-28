@@ -21,4 +21,4 @@ Bookreader y Areté se ofrecen tal cual, sin garantía de disponibilidad continu
 Para cualquier duda: [hola@raiatech.com](mailto:hola@raiatech.com). Se aplica la legislación española.
 
 © 2026 Raiatech · España
-[Servicios](servicios)[Aviso legal](aviso-legal.html)[Privacidad](privacidad.html)[Términos](terminos.html)[hola@raiatech.com](mailto:hola@raiatech.com)
+[Servicios](servicios)[Aviso legal](aviso-legal)[Privacidad](privacidad)[Términos](terminos)[hola@raiatech.com](mailto:hola@raiatech.com)

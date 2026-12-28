@@ -1,0 +1,23 @@
+# Raiatech
+
+> Raiatech pone tareas de IA en producción en pymes y empresas: diagnóstico de una semana, piloto de 4–6 semanas y cuota mensual; y hace auditorías técnicas de webs y aplicaciones, ingeniería por jornadas y formación en IA. España, con base en Badajoz y trabajo en remoto.
+
+Base URL: https://raiatech.com
+
+## Qué hace
+- [Portada](https://raiatech.com/index.md): agentes de IA para pymes sobre el modelo de la empresa; cómo funciona, tareas y seguridad.
+- [Servicios técnicos](https://raiatech.com/servicios.md): auditoría técnica de webs y aplicaciones (3-5 días, precio cerrado), ingeniero en tu equipo por jornadas y formación.
+- [Método](https://raiatech.com/metodo.md): cómo se puntúa una auditoría (seis áreas, nota global, método v1.1).
+
+## Legal
+- [Aviso legal](https://raiatech.com/aviso-legal.md): titular, domicilio y condiciones de uso.
+- [Privacidad](https://raiatech.com/privacidad.md): qué datos trato y cuáles son tus derechos.
+- [Términos](https://raiatech.com/terminos.md): condiciones de los servicios.
+
+## Zona y horario
+- Zona de servicio: España. Base en Badajoz; el trabajo es en remoto.
+- Horario: atención por correo de lunes a viernes (días laborables).
+
+## Contacto
+- Correo: hola@raiatech.com
+- Formulario: https://raiatech.com/#contacto

@@ -33,15 +33,28 @@ function cache(p) {
 export default {
   async fetch(request) {
     const url = new URL(request.url);
+    const md = /\.md$/i.test(url.pathname);
+    // Anexo agent-ready: el gemelo también se pide como /x/index.md; se sirve /x.md.
+    let pedir = request;
+    if (md && url.pathname !== '/index.md' && /\/index\.md$/i.test(url.pathname)) {
+      pedir = new Request(new URL(url.pathname.replace(/\/index\.md$/i, '.md') + url.search, url.origin).toString(), request);
+    }
     const res = request.method === 'GET'
-      ? await fetch(request, { cf: { cacheEverything: true, cacheTtl: 300 } })
-      : await fetch(request);
-    const nonce = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16))));
+      ? await fetch(pedir, { cf: { cacheEverything: true, cacheTtl: 300 } })
+      : await fetch(pedir);
     let r = new Response(res.body, res);
+    for (const [k, v] of Object.entries(SEGURIDAD)) r.headers.set(k, v);
+    if (md) {
+      // Los .md son para que los lean los agentes, no para que los indexen los buscadores.
+      r.headers.set('Content-Type', 'text/markdown; charset=utf-8');
+      r.headers.set('X-Robots-Tag', 'noindex');
+      if (res.ok) r.headers.set('Cache-Control', 'public, max-age=300');
+      return r;
+    }
+    const nonce = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16))));
     if ((res.headers.get('content-type') || '').startsWith('text/html')) {
       r = new HTMLRewriter().on('script', { element(e) { e.setAttribute('nonce', nonce); } }).transform(r);
     }
-    for (const [k, v] of Object.entries(SEGURIDAD)) r.headers.set(k, v);
     // En un 304 no va CSP: el navegador mezclaría otro nonce con el HTML que ya tiene.
     if (res.status !== 304) r.headers.set('Content-Security-Policy', csp(nonce));
     const cc = res.ok ? cache(url.pathname) : null;

@@ -53,3 +53,12 @@ Reglas:
 - Portada: sin precios ni cifras de cuota (diagnóstico «1 semana», piloto «4-6 semanas», los dos a precio cerrado; decidido el 13-dic-2026), sin nombrar a competidores (tampoco a Palantir) y sin decir que algo funciona ya si no es así. Desde el 22-dic-2026 (decisión de Luis) `#tareas` cuenta lo que se monta para el cliente sin separar lo construido de lo pendiente; «en producción» solo se dice de lo que lo está (hoy, el parte dictado de Food & Farm Analytics). El copy de origen está marcado con `[NO PROBADO]`/`[DECIDE LUIS]`; esas marcas nunca llegan a la web.
 - No nombrar clientes ni publicar fichas de auditoría de terceros sin permiso. En la consultoría (`servicios`), sin precios publicados ni mención a Fundae hasta que Luis lo decida. /webs sí publica su precio (490 €, decidido el 9-nov-2026).
 - La voz y las fichas de contenido viven en `projects/content-engine` (`brands/raiatech.md`).
+
+## Capa agent-ready (dic-2026)
+
+Cada página principal (`index`, `servicios`, `metodo`, `privacidad`, `terminos`, `aviso-legal`) tiene su gemelo `<pagina>.md`, y en la raíz está `llms.txt` (formato v2.1: `# Nombre`, bloque `>`, `Base URL:`, secciones `##` con listas `- [nombre](url)` a los `.md`).
+- Los `.md` se generan con `python3 _render/agente_md.py` (convierte el HTML servido: cabeceras, listas, enlaces); si cambias una página, vuelve a pasarlo y mira que no se pierdan números.
+- El Worker `_workers/cabeceras` sirve los `.md` como `text/markdown` con `X-Robots-Tag: noindex` y resuelve `/x/index.md` → `/x.md` (el anexo lo pide en las dos formas).
+- Cada página lleva en el `<head>` `rel="alternate" type="text/markdown"` a su `.md` y `rel="describedby"` a `/llms.txt`, además del canonical a su URL sin `.html`. Los enlaces internos a legales van sin `.html` (`privacidad`, `terminos`, `aviso-legal`).
+- La ofuscación de correo de Cloudflare está **apagada** en la zona: el `mailto:hola@raiatech.com` del HTML se sirve literal (lo pide AR-19). No hace falta nada más.
+- La auditoría que mide esto es el anexo agent-ready (`auditor/agente.mjs` de `auditorias-web`): `node auditor/agente.mjs https://raiatech.com --slug raiatech`.
